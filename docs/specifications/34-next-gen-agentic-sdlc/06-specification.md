@@ -21,12 +21,12 @@
 Spec 34 specifies the exact TypeScript interfaces, TypeBox runtime schemas, deterministic state machines, git/worktree protocols, polymorphic `local-ci` contracts, and agent prompt boundaries required to eliminate `pi-super-dev`'s 77.1% production run failure rate and evolve the harness across **7 Architectural Pillars (`P1`–`P7`)**, **6 Orthogonal Macro-Stages (`S1`–`S6`)**, and **5 Delivery Waves (`Wave 0`–`Wave 4`, `7` shippable phases)**:
 
 1. **`P1` (`Wave 0`–`Wave 1`):** Encapsulate all mutable per-run state in `RunContext` (`src/context/run-context.ts` `[NEW]`), replace silent `writerTask` `{}` fallbacks with discriminated `StageOutcome<T>`, accept `[]` across all array-typed control keys in `missingControlKeys`, guard `pi.events.on("input")` by root `sessionId`, isolate `.env` into immutable `envOverrides`, and enforce `realpathSync` + pre-dirty restore + `pi-spawn.ts` safety/schema parity (`AC-01`..`AC-06`).
-2. **`P2` (`Wave 2A` & `Wave 2B`):** Collapse the 18-stage prose waterfall into **6 Orthogonal Macro-Stages (`S1: Ground & Route`, `S2: Specify Contract`, `S3: Architect & Plan Waves`, `S4: Execute`, `S5: Verify & Local-CI`, `S6: Land & Distill`)** backed by single-source `SpecSpine` + `SpinePatch` (`src/specs/spec-spine.ts` `[NEW]`) and 4-Layer `PrefixCachePromptLayout` (`src/prompts/cache-layout.ts` `[NEW]`), route every task after grounding into `ComplexityTier` (`"fast-fix" | "lite-feature" | "full-sdlc"`), support `escalateTier` promotion and committed-spec fast-forward, and decompose multi-capability epics right after `S1` into `FoundationSpine F0` + parallel `FeatureDAG` worktree lanes + `HostResourceGovernor` + Bors-style `MergeRefinery` (`src/dag/{feature-dag,resource-governor,merge-refinery}.ts` `[NEW]`) (`AC-07`..`AC-10`, `AC-31`, `AC-38`..`AC-39`).
+2. **`P2` (`Wave 2A` & `Wave 2B`):** Collapse the 18-stage prose waterfall into **6 Orthogonal Macro-Stages (`S1: Ground & Route`, `S2: Specify Contract`, `S3: Architect & Plan Waves`, `S4: Execute`, `S5: Verify & Local-CI`, `S6: Land & Distill`)** backed by single-source `SpecSpine` + strictly discriminated 9-section `SpinePatchOperationSchema` (`AssertFullSpinePatchCoverage` + `ConflictingSpinePatchError` / `UnknownTargetIdError` in `src/specs/spec-spine.ts` `[NEW]`) and 4-Layer `PrefixCachePromptLayout` (`src/prompts/cache-layout.ts` `[NEW]`), route every task after grounding into `ComplexityTier` (`"fast-fix" | "lite-feature" | "full-sdlc"`), support `escalateTier` promotion and committed-spec fast-forward, and decompose multi-capability epics right after `S1` into `FoundationSpine F0` + parallel `FeatureDAG` worktree lanes + `HostResourceGovernor` + Bors-style `MergeRefinery` (`src/dag/{feature-dag,resource-governor,merge-refinery}.ts` `[NEW]`) (`AC-07`..`AC-10`, `AC-31`, `AC-38`..`AC-39`).
 3. **`P3` (`Wave 2A` & `Wave 2B`):** Execute explore-once `RepoContextPack` + `TestabilityAudit` (`src/grounding/context-pack.ts` `[NEW]`, `src/grounding/repo-grounder.ts` `[NEW]`) and conditional `debug` *before* routing/research/design/spec, sustain Iteration `1..N` continuity via `(relPath, gitBlobSha)`-keyed `~/.super-dev/projects/<repoSlug>/repo-map.sqlite` `[NEW]` (`src/continuity/repo-map-cache.ts` `[NEW]`), `syncCommit`-pinned `.super-dev/invariants.json` `[NEW]` Decision Tombstones (`src/continuity/invariants-ledger.ts` `[NEW]`), and `.pi/skills/verify-<app>/features/*.md` `[NEW]` regression journey upkeep (`src/continuity/feature-map-upkeep.ts` `[NEW]`), fix `.knowledge.json` `"assessment"` and `design.docPath` wiring, resolve ambiguities via interactive Q&A or an autonomous `RulingsLedger`, and archive `ADDED / MODIFIED / REMOVED` `DeltaSpec` blocks into `docs/specs/<domain>/spec.md` `[NEW]` (`AC-11`..`AC-14`, `AC-38`, `AC-46`).
-4. **`P4` (`Wave 3`):** Build the single-threaded **`Wave 0` Testability & Contract Spine** (`TaskWavePlan` + `src/dft/contracts.ts` `[NEW]` enforcing Functional Core, `ProviderSeams`, `DualAdapterPortSpec` `Prod* + Fake*` shared `*.contract.test.*`, triple-gated `TestControlPlaneSpec` with Anti-Shortcut Law + prod-404 probe, and Day-1 5-surface hooks), synthesize target-repo architectural/DFT lints with mutation-fail proof (`src/implementation/lint-synthesizer.ts` `[NEW]`) and self-hosting harness invariants (`src/lint/harness-invariants.ts` `[NEW]`), enforce pairwise disjoint `ownsFiles` across parallel wave sub-worktrees, shard phase context into `task-N-brief.md` `[NEW]` with `<untrusted-context>` fences, protect accepted RED/E2E suites and runner configs in real time via `PreToolUse` `PhaseIntegrityLock` + pipefail shell guard + test-inventory monotonicity (`src/implementation/phase-integrity-lock.ts` `[NEW]`) alongside post-turn SHA-256 `RedSnapshotLock`, fix Go package-level `runRedCheck` + greenfield struct/method classification + string-safe comment stripping, and retire dead/contradictory prompts (`AC-15`..`AC-19`, `AC-33`, `AC-36`, `AC-40`, `AC-43`).
-5. **`P5` (`Wave 4A`):** Upgrade Stage 10 into **Risk-Adaptive `Verify-DAG v2` (`V0..V5`)**: budget-free `SensorGateResult` + `V0.2` `0`-token AST diff-hygiene (`src/verification/diff-hygiene.ts` `[NEW]`) & polyglot anti-cheat AST gate (`src/verification/anti-cheat-ast.ts` `[NEW]` banning internal self-mocks, E2E runtime self-patching, test-env `src/` bifurcation, hardcoded mock/no-op UI wiring, and swallowed `catch` blocks) + `V0.3` `0`-token production-entrypoint reachability gate (`src/verification/reachability-gate.ts` `[NEW]` catching test-only orphaned `src/` modules), `V1` Stage-10 assertion monotonicity + diff-hunk mutation adequacy (`src/verification/mutation-gate.ts` `[NEW]`), `V2a` clean-context `spec-and-signatures-only` blind compositional/negative holdouts + shrunk EARS-PBT probes (`src/verification/blind-holdout.ts` `[NEW]`), `V2b` `/statechart` TLC/Lean4 + stateful PBT real-code trace replay (`src/verification/statechart-gate.ts` `[NEW]`), `V2c` `/blast-radius` executed safety-fact probes (`src/verification/blast-radius-gate.ts` `[NEW]`), `V2d` `visual-parity` pixel-diff & `benchmark-checklist` interleaved A/B gates (`src/verification/parity-benchmark-gate.ts` `[NEW]`), `V3` persistent `.pi/skills/verify-<app>/SKILL.md` `[NEW]` / `.super-dev/verify-profile.json` `[NEW]` multi-entry-point + second-view persistence driving, `V4` `RubFake` deterministic false-positive sieve (`src/verification/rubfake-sieve.ts` `[NEW]`) + execution-gated `/interrogate`, and `V5` `ThreeWayFaultRoute` + live `judgeStage10Diagnosis`/HITL minting same-`headOid` `VerificationProof` v2 (`AC-20`..`AC-24`, `AC-32`, `AC-41`..`AC-42`, `AC-44`).
-6. **`P6` (`Wave 4`):** Add polymorphic 5-surface proof-carrying `src/ci/local-ci.ts` `[NEW]` (`src/ci/{types,detect,web-compose-adapter,mobile-emulator-adapter,desktop-native-adapter,cli-and-library-adapters,local-ci}.ts` `[NEW]`) composing `AppSurfaceKind` adapters (`"web-service" | "mobile-app" | "desktop-app" | "cli-tui" | "library-sdk"`): Docker/Podman `!override` Compose isolation + ARIA web driving, headless Android `-read-only` / iOS `simctl clone` mobile emulators, zero-focus-stealing Mach IPC `AXUIElement` / Linux `xvfb-run` / Windows `FlaUI.UIA3` desktop automation, PTY CLI + `npm pack`/`cargo package` library smoke, `<untrusted-context source="local-ci-logs">` crash/panic/5xx forensics, branded `LocalCiReadyProof`, `LOCAL_CI_EXIT_CODES` `0, 2..7`, guaranteed orphan-free teardown, and `git patch-id --stable` proof reuse (`AC-25`..`AC-27`).
-7. **`P7` (`Wave 1` & `Wave 4`):** Unify all loops onto `ConvergenceEngine` (`src/convergence/engine.ts` `[NEW]`) with 5-pattern stuck detection + 2-strike `PremiseCheck` + fresh-subagent model escalation, rewind invalidated code commits via `GitCheckpointLedger` (`src/replan/git-checkpoint-ledger.ts` `[NEW]`), promote `>= 2`-hit recurring mistake classes into mechanical checks via `/correct` (`src/lint/rule-promoter.ts` `[NEW]`, `.super-dev/rule-table.json` `[NEW]`), prune unstructured prose via `/no-prose` 3-arm blinded ablation (`src/evals/ablation.ts` `[NEW]`), record full-fidelity zero-dependency CAS `.zst` blobs (`~/.super-dev/blobs/<aa>/<sha256>.zst` `[NEW]` in `src/flight-recorder/cas-blob-store.ts` `[NEW]`) + 4-layer OTel `gen_ai.*` `spans.jsonl` `[NEW]` (`src/flight-recorder/span-recorder.ts` `[NEW]`) + `node:sqlite` WAL/FTS5 `~/.super-dev/index.sqlite` `[NEW]` (`src/flight-recorder/sqlite-index.ts` `[NEW]`) + `14d` hot / `180d` cold `.flight.zst` `[NEW]` non-destructive archival & `<repoSlug>`-partitioned `learned.json` `[NEW]` (`src/flight-recorder/retention-archiver.ts` `[NEW]`, `RUL-34-06`) + `/super-dev inspect` / `/super-dev insights` & 1-click Trace-to-Eval Harvester (`src/flight-recorder/inspect-and-harvest.ts` `[NEW]`), and add per-call model/token/cost telemetry, race-free `updateStats(runDir)`, and blinded `src/evals/` `[NEW]` regression evals (`AC-28`..`AC-30`, `AC-34`..`AC-35`, `AC-37`, `AC-45`..`AC-46`).
+4. **`P4` (`Wave 3`):** Build the single-threaded **`Wave 0` Testability & Contract Spine** (`TaskWavePlan` + `src/dft/contracts.ts` `[NEW]` enforcing Functional Core, `ProviderSeams`, `DualAdapterPortSpec` `Prod* + Fake*` shared `*.contract.test.*`, triple-gated `TestControlPlaneSpec` with Anti-Shortcut Law + prod-404 probe, and Day-1 5-surface hooks), synthesize target-repo architectural/DFT lints with mutation-fail proof (`src/implementation/lint-synthesizer.ts` `[NEW]`) and self-hosting harness invariants (`src/lint/harness-invariants.ts` `[NEW]`), enforce pairwise disjoint `ownsFiles` across parallel wave sub-worktrees, shard phase context into `task-N-brief.md` `[NEW]` with `<untrusted-context>` fences, protect accepted RED/E2E suites and runner configs in real time via `PreToolUse` `PhaseIntegrityLock` + Judge/HITL-approved `rebaselinePhaseIntegrityLock` (`IntegrityBaselineRevision`) + pipefail shell guard + test-inventory monotonicity (`src/implementation/phase-integrity-lock.ts` `[NEW]`) alongside post-turn SHA-256 `RedSnapshotLock`, fix Go package-level `runRedCheck` + greenfield struct/method classification + string-safe comment stripping, and retire dead/contradictory prompts (`AC-15`..`AC-19`, `AC-33`, `AC-36`, `AC-40`, `AC-43`).
+5. **`P5` (`Wave 4A`):** Upgrade Stage 10 into **Risk-Adaptive `Verify-DAG v2` (`V0..V5`)**: budget-free `SensorGateResult` + `V0.2` `0`-token AST diff-hygiene (`src/verification/diff-hygiene.ts` `[NEW]`) & polyglot anti-cheat AST gate (`src/verification/anti-cheat-ast.ts` `[NEW]` banning internal self-mocks, E2E runtime self-patching, test-env `src/` bifurcation, hardcoded mock/no-op UI wiring, and swallowed `catch` blocks) + `V0.3` `0`-token production-entrypoint reachability gate (`src/verification/reachability-gate.ts` `[NEW]` catching test-only orphaned `src/` modules), `V1` Stage-10 assertion monotonicity + diff-hunk mutation adequacy (`src/verification/mutation-gate.ts` `[NEW]`), `V2a` clean-context `spec-and-signatures-only` blind compositional/negative holdouts + shrunk EARS-PBT probes (`src/verification/blind-holdout.ts` `[NEW]`), `V2b` `/statechart` TLC/Lean4 + stateful PBT real-code trace replay (`src/verification/statechart-gate.ts` `[NEW]`), `V2c` `/blast-radius` executed safety-fact probes (`src/verification/blast-radius-gate.ts` `[NEW]`), `V2d` hermetic same-engine `visual-parity` (`VisualParitySpec` & `ParityWitness`) & `benchmark-checklist` interleaved A/B gates (`src/verification/parity-benchmark-gate.ts` `[NEW]`), `V3` persistent `.pi/skills/verify-<app>/SKILL.md` `[NEW]` / `.super-dev/verify-profile.json` `[NEW]` multi-entry-point + second-view persistence driving, `V4` `RubFake` deterministic false-positive sieve (`src/verification/rubfake-sieve.ts` `[NEW]`) + execution-gated `/interrogate`, and `V5` `ThreeWayFaultRoute` + live `judgeStage10Diagnosis`/HITL minting `ProofEquivalenceWitness`-backed `VerificationProof` v2 (`AC-20`..`AC-24`, `AC-32`, `AC-41`..`AC-42`, `AC-44`).
+6. **`P6` (`Wave 4`):** Add polymorphic 5-surface proof-carrying `src/ci/local-ci.ts` `[NEW]` (`src/ci/{types,detect,web-compose-adapter,mobile-emulator-adapter,desktop-native-adapter,cli-and-library-adapters,local-ci}.ts` `[NEW]`) composing `AppSurfaceKind` adapters (`"web-service" | "mobile-app" | "desktop-app" | "cli-tui" | "library-sdk"`): Docker/Podman `!override` Compose isolation + ARIA web driving, headless Android `-read-only` / iOS `simctl clone` mobile emulators, zero-focus-stealing Mach IPC `AXUIElement` / Linux `xvfb-run` / Windows `FlaUI.UIA3` desktop automation, PTY CLI + `npm pack`/`cargo package` library smoke, `<untrusted-context source="local-ci-logs">` crash/panic/5xx forensics, branded `LocalCiReadyProof` (embedding `ProofEquivalenceWitness`), `LOCAL_CI_EXIT_CODES` `0, 2..7`, guaranteed orphan-free teardown, and deterministic `canReuseProof` proof reuse (`AC-25`..`AC-27`).
+7. **`P7` (`Wave 1` & `Wave 4`):** Unify all loops onto `ConvergenceEngine` (`src/convergence/engine.ts` `[NEW]`) with 5-pattern stuck detection + 2-strike `PremiseCheck` + fresh-subagent model escalation, archive all 4 working-copy states (`committed`, `staged`, `unstaged`, `untracked` `.tar.zst` + combined `.patch`) and rewind invalidated worktrees via `GitCheckpointLedger` (`src/replan/git-checkpoint-ledger.ts` `[NEW]`), promote `>= 2`-hit recurring mistake classes into mechanical checks via `/correct` (`src/lint/rule-promoter.ts` `[NEW]`, `.super-dev/rule-table.json` `[NEW]`), prune unstructured prose via `/no-prose` 3-arm blinded ablation (`src/evals/ablation.ts` `[NEW]`), record local-only zero-dependency CAS `.zst` blobs (`0` remote servers/uploads; `FlightRecorderPrivacyConfig` defaulting to `DEFAULT_CAPTURE_MODE = "full"` with credential/secret masking, `allowUnmaskedSecrets: true`-gated `"full-raw"`, and explicit `"metadata-only"` zero-blob opt-out via `resolveEffectiveCaptureMode` & `/super-dev logs mode <full|full-raw|metadata-only>` / `setFlightRecorderCaptureMode`, `pinnedBlobRetentionDays: 365` default cap, `~/.super-dev/blobs/<aa>/<sha256>.zst` `[NEW]` in `src/flight-recorder/cas-blob-store.ts` `[NEW]`) + 4-layer OTel `gen_ai.*` `spans.jsonl` `[NEW]` (`src/flight-recorder/span-recorder.ts` `[NEW]`) + `node:sqlite` WAL/FTS5 `~/.super-dev/index.sqlite` `[NEW]` (`src/flight-recorder/sqlite-index.ts` `[NEW]`) + `14d` hot / `180d` cold `.flight.zst` `[NEW]` routine archival vs explicit 5-scope `purgeFlightRecorderData` (`/super-dev logs purge` over `FlightRecorderPurgeRequestSchema` under `~/.super-dev/.flight-recorder.lock` `[NEW]` + `PRAGMA secure_delete = ON` + `diagnostics_fts` `'rebuild'` + `PRAGMA wal_checkpoint(TRUNCATE); VACUUM; PRAGMA wal_checkpoint(TRUNCATE);` `walBytesAfterPurge === 0` proof) & `<repoSlug>`-partitioned `learned.json` `[NEW]` (`src/flight-recorder/retention-archiver.ts` `[NEW]`, `RUL-34-06`) + `/super-dev inspect` / `/super-dev insights` & local-by-default (`~/.super-dev/projects/<repoSlug>/eval-fixtures/<fixtureId>.json` `[NEW]`) / AST-scrubbed (`scrubFixtureToSyntheticSkeleton` + `confirmSourceTreeExport: true`, `RefusedUnscrubbedRepoExport`) Trace-to-Eval Harvester (`src/flight-recorder/inspect-and-harvest.ts` `[NEW]`), and add per-call model/token/cost telemetry, race-free `updateStats(runDir)`, and blinded `src/evals/` `[NEW]` regression evals (`AC-28`..`AC-30`, `AC-34`..`AC-35`, `AC-37`, `AC-45`..`AC-46`).
 
 ---
 
@@ -129,7 +129,7 @@ export class ReplanAbort extends FatalAbort {
 ### 1.3 Empty-Array Schema Completeness, Control Extraction & Bookkeeping/Sandbox Hardening
 
 - **Schema-Derived `ARRAY_CONTROL_KEYS` (`src/control.ts:24-27,116-129`, `src/session-agent.ts:643-673`, `src/pi-spawn.ts:340-406`, `src/replan/lead.ts:117` — Fixes `D-03`, `D-26`, `AC-03`, `SCENARIO-003`):**
-  - `missingControlKeys(control, requiredKeys, schema?)` derives array-typed properties directly from the TypeBox `TObject` schema (`prop[Kind] === "Array"`) plus a canonical fallback set:
+  - `missingControlKeys(control, requiredKeys, schema?: TSchema)` derives array-typed properties directly from the TypeBox `TObject` schema (`IsArray(prop)` / `prop["~kind"] === "Array"` from `"typebox"`, per `src/session-agent.ts:31,167`) plus a canonical fallback set:
     ```ts
     export const CANONICAL_EMPTY_ARRAY_OK_KEYS = new Set([
       "filesCreated", "filesModified", "filesDeleted",
@@ -159,7 +159,7 @@ export class ReplanAbort extends FatalAbort {
 
 ```ts
 // src/router/playbook-router.ts [NEW]
-import { Type, type Static } from "@sinclair/typebox";
+import { Type, type Static } from "typebox";
 
 export const ComplexityTierSchema = Type.Union([
   Type.Literal("fast-fix"),
@@ -217,7 +217,7 @@ To eliminate `v0.2.9`'s 14–17x cold repository re-explorations, 6-file prose r
 
 ```ts
 // src/grounding/context-pack.ts [NEW]
-import { Type, type Static } from "@sinclair/typebox";
+import { Type, type Static } from "typebox";
 import { ComplexityTierSchema, PlaybookRouteSchema } from "../router/playbook-router.ts";
 
 export const RiskTriggerIdSchema = Type.Union([
@@ -293,9 +293,11 @@ export type RepoContextPack = Static<typeof RepoContextPackSchema>;
 
 ```ts
 // src/specs/spec-spine.ts [NEW]
-import { Type, type Static } from "@sinclair/typebox";
+import { Type, type Static, type TSchema } from "typebox";
+import { Value } from "typebox/value";
 import type { RepoContextPack } from "../grounding/context-pack.ts";
 import { DeltaSpecOperationSchema, RulingEntrySchema } from "./delta-spec.ts";
+import { FeatureDagSchema } from "../dag/feature-dag.ts";
 import { WaveTaskSliceSchema } from "../implementation/wave-scheduler.ts";
 import { Wave0LintRuleSpecSchema } from "../implementation/lint-synthesizer.ts";
 import { TestabilityAndSeamsContractSchema } from "../dft/contracts.ts";
@@ -306,82 +308,237 @@ export const MacroStageIdSchema = Type.Union([
   Type.Literal("S3"), // S3: Architect & Plan Waves ([cond. research || scratch spike] -> ADRs + TestabilityAndSeamsContract + TaskWavePlan -> 0-tok analyzeSpecSpine -> 1 SpecGateReview; fused with S2 in Tier 2)
   Type.Literal("S4"), // S4: Execute (Wave 0 Testability/Contract/Lint Spine -> parallel disjoint sub-worktree Wave 1..K TDD + 0-tok git commits)
   Type.Literal("S5"), // S5: Verify & Local-CI (Risk-adaptive Verify-DAG v2 V0..V5 + polymorphic 5-surface local-ci -> VerificationProof v2 + LocalCiReadyProof)
-  Type.Literal("S6"), // S6: Land & Distill (0-tok DeltaSpec archive + git patch-id proof reuse + git merge --no-ff + ancestor check + /correct 2-hit rule promotion)
+  Type.Literal("S6"), // S6: Land & Distill (0-tok DeltaSpec archive + ProofEquivalenceWitness canReuseProof check + git merge --no-ff + ancestor check + /correct 2-hit rule promotion)
 ]);
 export type MacroStageId = Static<typeof MacroStageIdSchema>;
+
+export const SpecRequirementItemSchema = Type.Object({
+  id: Type.String({ pattern: "^REQ-\\d+-\\d{3}$" }),
+  acId: Type.String({ pattern: "^AC-\\d{2,}$" }),
+  earsClause: Type.String({ minLength: 16 }),
+  observableSurface: Type.Union([
+    Type.Literal("domain-pure"),
+    Type.Literal("api-http"),
+    Type.Literal("web-dom"),
+    Type.Literal("mobile-ax"),
+    Type.Literal("desktop-ax"),
+    Type.Literal("cli-pty"),
+    Type.Literal("sdk-pack"),
+    Type.Literal("outbox-event"),
+  ]),
+}, { additionalProperties: false });
+export type SpecRequirementItem = Static<typeof SpecRequirementItemSchema>;
+
+export const SpecScenarioItemSchema = Type.Object({
+  id: Type.String({ pattern: "^SCENARIO-\\d{3}$" }),
+  acRefs: Type.Array(Type.String({ pattern: "^AC-\\d{2,}$" }), { minItems: 1 }),
+  preconditionLever: Type.Union([
+    Type.Literal("seed-api"),
+    Type.Literal("fake-port"),
+    Type.Literal("launch-config"),
+    Type.Literal("cli-flag"),
+    Type.Literal("ui-flow"),
+  ]),
+  given: Type.String(),
+  when: Type.String(),
+  then: Type.String(),
+  secondViewPersistenceReadBack: Type.Optional(Type.String()), // Required whenever scenario mutates persistent state
+}, { additionalProperties: false });
+export type SpecScenarioItem = Static<typeof SpecScenarioItemSchema>;
+
+export const SpecDesignModuleItemSchema = Type.Object({
+  name: Type.String(),
+  targetPath: Type.String(),
+  action: Type.Union([Type.Literal("create"), Type.Literal("modify"), Type.Literal("delete")]),
+  contractSignatures: Type.String(), // References AC-NN/SCENARIO-NNN by ID only; zero duplicate prose restatement!
+}, { additionalProperties: false });
+export type SpecDesignModuleItem = Static<typeof SpecDesignModuleItemSchema>;
 
 export const SpecSpineSchema = Type.Object({
   schemaVersion: Type.Literal(1),
   specId: Type.String(), // Canonical JSON without generatedAt timestamps to preserve Layer 2 KV-cache hits
   activeMacroStages: Type.Array(MacroStageIdSchema, { minItems: 1, maxItems: 6 }),
-  requirements: Type.Array(Type.Object({
-    id: Type.String({ pattern: "^REQ-\\d+-\\d{3}$" }),
-    acId: Type.String({ pattern: "^AC-\\d{2,}$" }),
-    earsClause: Type.String({ minLength: 16 }),
-    observableSurface: Type.Union([
-      Type.Literal("domain-pure"),
-      Type.Literal("api-http"),
-      Type.Literal("web-dom"),
-      Type.Literal("mobile-ax"),
-      Type.Literal("desktop-ax"),
-      Type.Literal("cli-pty"),
-      Type.Literal("sdk-pack"),
-      Type.Literal("outbox-event"),
-    ]),
-  })),
-  scenarios: Type.Array(Type.Object({
-    id: Type.String({ pattern: "^SCENARIO-\\d{3}$" }),
-    acRefs: Type.Array(Type.String({ pattern: "^AC-\\d{2,}$" }), { minItems: 1 }),
-    preconditionLever: Type.Union([
-      Type.Literal("seed-api"),
-      Type.Literal("fake-port"),
-      Type.Literal("launch-config"),
-      Type.Literal("cli-flag"),
-      Type.Literal("ui-flow"),
-    ]),
-    given: Type.String(),
-    when: Type.String(),
-    then: Type.String(),
-    secondViewPersistenceReadBack: Type.Optional(Type.String()), // Required whenever scenario mutates persistent state
-  })),
+  requirements: Type.Array(SpecRequirementItemSchema),
+  scenarios: Type.Array(SpecScenarioItemSchema),
   rulingsLedger: Type.Array(RulingEntrySchema),
   deltaSpecs: Type.Array(DeltaSpecOperationSchema),
-  designModules: Type.Array(Type.Object({
-    name: Type.String(),
-    targetPath: Type.String(),
-    action: Type.Union([Type.Literal("create"), Type.Literal("modify"), Type.Literal("delete")]),
-    contractSignatures: Type.String(), // References AC-NN/SCENARIO-NNN by ID only; zero duplicate prose restatement!
-  })),
+  designModules: Type.Array(SpecDesignModuleItemSchema),
   testabilityContract: TestabilityAndSeamsContractSchema,
   wave0LintRules: Type.Array(Wave0LintRuleSpecSchema),
   waves: Type.Array(WaveTaskSliceSchema, { minItems: 1 }),
-});
+  featureDag: Type.Optional(FeatureDagSchema),
+}, { additionalProperties: false });
 export type SpecSpine = Static<typeof SpecSpineSchema>;
 
+/**
+ * Strictly discriminated per-(section, op) delta union across 100% of mutable SpecSpine sections
+ * with ZERO optional payload fields and `additionalProperties: false` on every variant:
+ * - Collection sections (`requirements`, `scenarios`, `rulingsLedger`, `deltaSpecs`, `designModules`, `wave0LintRules`, `waves`):
+ *   - `op: "upsert"` -> required `items` (`minItems: 1`; forbids `removeIds` and `value`)
+ *   - `op: "remove"` -> required `removeIds` (`minItems: 1`; forbids `items` and `value`)
+ * - `testabilityContract`:
+ *   - `op: "replace"` -> required full `value: TestabilityAndSeamsContractSchema`
+ *   - `op: "merge-seams"` -> required non-empty partial `value` (`minProperties: 1, additionalProperties: false`)
+ * - `featureDag`:
+ *   - `op: "replace"` -> required full `value: FeatureDagSchema`
+ */
+export const SpinePatchOperationSchema = Type.Union([
+  Type.Object({
+    section: Type.Literal("requirements"),
+    op: Type.Literal("upsert"),
+    items: Type.Array(SpecRequirementItemSchema, { minItems: 1 }),
+  }, { additionalProperties: false }),
+  Type.Object({
+    section: Type.Literal("requirements"),
+    op: Type.Literal("remove"),
+    removeIds: Type.Array(Type.String({ minLength: 1 }), { minItems: 1 }),
+  }, { additionalProperties: false }),
+  Type.Object({
+    section: Type.Literal("scenarios"),
+    op: Type.Literal("upsert"),
+    items: Type.Array(SpecScenarioItemSchema, { minItems: 1 }),
+  }, { additionalProperties: false }),
+  Type.Object({
+    section: Type.Literal("scenarios"),
+    op: Type.Literal("remove"),
+    removeIds: Type.Array(Type.String({ minLength: 1 }), { minItems: 1 }),
+  }, { additionalProperties: false }),
+  Type.Object({
+    section: Type.Literal("rulingsLedger"),
+    op: Type.Literal("upsert"),
+    items: Type.Array(RulingEntrySchema, { minItems: 1 }),
+  }, { additionalProperties: false }),
+  Type.Object({
+    section: Type.Literal("rulingsLedger"),
+    op: Type.Literal("remove"),
+    removeIds: Type.Array(Type.String({ minLength: 1 }), { minItems: 1 }),
+  }, { additionalProperties: false }),
+  Type.Object({
+    section: Type.Literal("deltaSpecs"),
+    op: Type.Literal("upsert"),
+    items: Type.Array(DeltaSpecOperationSchema, { minItems: 1 }),
+  }, { additionalProperties: false }),
+  Type.Object({
+    section: Type.Literal("deltaSpecs"),
+    op: Type.Literal("remove"),
+    removeIds: Type.Array(Type.String({ minLength: 1 }), { minItems: 1 }),
+  }, { additionalProperties: false }),
+  Type.Object({
+    section: Type.Literal("designModules"),
+    op: Type.Literal("upsert"),
+    items: Type.Array(SpecDesignModuleItemSchema, { minItems: 1 }),
+  }, { additionalProperties: false }),
+  Type.Object({
+    section: Type.Literal("designModules"),
+    op: Type.Literal("remove"),
+    removeIds: Type.Array(Type.String({ minLength: 1 }), { minItems: 1 }),
+  }, { additionalProperties: false }),
+  Type.Object({
+    section: Type.Literal("testabilityContract"),
+    op: Type.Literal("replace"),
+    value: TestabilityAndSeamsContractSchema,
+  }, { additionalProperties: false }),
+  Type.Object({
+    section: Type.Literal("testabilityContract"),
+    op: Type.Literal("merge-seams"),
+    value: Type.Partial(TestabilityAndSeamsContractSchema, { minProperties: 1, additionalProperties: false }),
+  }, { additionalProperties: false }),
+  Type.Object({
+    section: Type.Literal("wave0LintRules"),
+    op: Type.Literal("upsert"),
+    items: Type.Array(Wave0LintRuleSpecSchema, { minItems: 1 }),
+  }, { additionalProperties: false }),
+  Type.Object({
+    section: Type.Literal("wave0LintRules"),
+    op: Type.Literal("remove"),
+    removeIds: Type.Array(Type.String({ minLength: 1 }), { minItems: 1 }),
+  }, { additionalProperties: false }),
+  Type.Object({
+    section: Type.Literal("waves"),
+    op: Type.Literal("upsert"),
+    items: Type.Array(WaveTaskSliceSchema, { minItems: 1 }),
+  }, { additionalProperties: false }),
+  Type.Object({
+    section: Type.Literal("waves"),
+    op: Type.Literal("remove"),
+    removeIds: Type.Array(Type.String({ minLength: 1 }), { minItems: 1 }),
+  }, { additionalProperties: false }),
+  Type.Object({
+    section: Type.Literal("featureDag"),
+    op: Type.Literal("replace"),
+    value: FeatureDagSchema,
+  }, { additionalProperties: false }),
+]);
+export type SpinePatchOperation = Static<typeof SpinePatchOperationSchema>;
+export type SpinePatchTargetSection = SpinePatchOperation["section"];
+export type SpecSpineMutableSections = Omit<SpecSpine, "schemaVersion" | "specId" | "activeMacroStages">;
+
+/** Compile-time exhaustiveness guard: fails `tsc --noEmit` if any mutable SpecSpine section lacks a SpinePatchOperation! */
+export type AssertFullSpinePatchCoverage =
+  Exclude<keyof SpecSpineMutableSections, SpinePatchTargetSection> extends never ? true : never;
+const _assertFullSpinePatchCoverage: AssertFullSpinePatchCoverage = true;
+void _assertFullSpinePatchCoverage;
+
 export const SpinePatchSchema = Type.Object({
-  upsertRequirements: Type.Optional(SpecSpineSchema.properties.requirements),
-  upsertScenarios: Type.Optional(SpecSpineSchema.properties.scenarios),
-  upsertDesignModules: Type.Optional(SpecSpineSchema.properties.designModules),
-  upsertWaves: Type.Optional(SpecSpineSchema.properties.waves),
-  deleteIds: Type.Optional(Type.Array(Type.String())),
-  findingResolutions: Type.Array(Type.Object({
-    findingId: Type.String(),
+  operations: Type.Array(SpinePatchOperationSchema, { minItems: 1 }),
+  findingResolutions: Type.Optional(Type.Array(Type.Object({
+    findingId: Type.String({ minLength: 1 }),
     resolution: Type.String({ minLength: 8 }),
-  })),
-});
+  }, { additionalProperties: false }))),
+}, { additionalProperties: false });
 export type SpinePatch = Static<typeof SpinePatchSchema>;
 
+export class ConflictingSpinePatchError extends Error {
+  readonly section: SpinePatchTargetSection;
+  readonly targetId: string;
+  constructor(section: SpinePatchTargetSection, targetId: string, message?: string) {
+    super(message ?? `Conflicting SpinePatch operations for (${section}, ${targetId})`);
+    this.name = "ConflictingSpinePatchError";
+    this.section = section;
+    this.targetId = targetId;
+  }
+}
+
+export class UnknownTargetIdError extends Error {
+  readonly section: SpinePatchTargetSection;
+  readonly targetId: string;
+  constructor(section: SpinePatchTargetSection, targetId: string, message?: string) {
+    super(message ?? `Unknown SpinePatch removeIds target (${section}, ${targetId})`);
+    this.name = "UnknownTargetIdError";
+    this.section = section;
+    this.targetId = targetId;
+  }
+}
+
 /**
- * 0-token deterministic pre-review gate executed BEFORE the single cross-vendor SpecGateReview:
- * verifies 100% REQ/AC <-> SCENARIO <-> WaveTaskSlice bijection, createNew ∩ reuseAsIs === ∅,
- * existing-path truth on modifyExisting, pairwise disjoint wave ownsFiles, second-view persistence
- * read-back on mutating scenarios, and complete TestabilityAndSeamsContract coverage.
+ * 0-token deterministic pre-review & post-patch gate executed BEFORE `SpecGateReview` and AFTER every `applySpinePatch`:
+ * verifies `Value.Check(SpecSpineSchema, spine)`, 100% REQ/AC <-> SCENARIO <-> WaveTaskSlice bijection, createNew ∩ reuseAsIs === ∅,
+ * existing-path truth on modifyExisting, pairwise disjoint wave ownsFiles, second-view persistence read-back on mutating scenarios,
+ * and complete TestabilityAndSeamsContract + optional FeatureDAG (`G1..G6`) coverage.
  */
 export declare function analyzeSpecSpine(
   spine: SpecSpine,
   contextPack: RepoContextPack,
   worktreePath: string,
 ): readonly string[];
+
+/**
+ * Deterministically validates and applies a `SpinePatch` batch (`REQ-34-038`, `AC-38`, `SCENARIO-033`),
+ * failing closed BEFORE mutating `spine` whenever:
+ * (a) `!Value.Check(SpinePatchSchema, patch)` (rejects empty `operations: []`, missing/empty `items` or `removeIds`,
+ *     ambiguous `{ items, removeIds }` payloads, or empty `merge-seams` `value: {}`),
+ * (b) a single patch batch contains duplicate or conflicting `(section, id)` operations (`ConflictingSpinePatchError`,
+ *     keyed by `requirements.id`, `scenarios.id`, `rulingsLedger.id`, `deltaSpecs.domain`, `designModules.targetPath`,
+ *     `wave0LintRules.ruleId`, `waves.id`, or multiple singleton `testabilityContract` / `featureDag` ops),
+ * (c) any `removeIds` entry does not exist in the current `SpecSpine` section (`UnknownTargetIdError`), or
+ * (d) post-patch `analyzeSpecSpine(nextSpine, contextPack, worktreePath)` returns any structural/bijection error.
+ */
+export declare function applySpinePatch(
+  spine: SpecSpine,
+  patch: SpinePatch,
+  contextPack: RepoContextPack,
+  worktreePath: string,
+): { readonly ok: true; readonly spine: SpecSpine } | { readonly ok: false; readonly errors: readonly string[] };
 ```
 
 ```ts
@@ -443,7 +600,7 @@ export interface PrefixCachePromptLayout {
   - **Tier 0 (`isReadOnlyInvestigation === true`):** Executes **`1` stage** (`["S1"]`) and returns a file:line-cited answer with `0` spec files or worktree commits.
   - **Tier 1 (`fast-fix`):** Executes **`4` active stages** (`["S1", "S2", "S4", "S5"]` + `0`-token `S6` land; `S2` emits a 1-pass `BugfixPin` `[Current / Expected / Unchanged]`, skipping `S3`).
   - **Tier 2 (`lite-feature`):** Executes **`5` stages** (`S1 -> S2+S3 fused QuickSpec -> S4 -> S5 -> S6`, guarded by `0`-token `analyzeSpecSpine` + `1` cross-vendor `SpecGateReview`).
-  - **Tier 3 (`full-sdlc`):** Executes all **`6` macro-stages** (`S1 -> S2 -> S3 -> S4 -> S5 -> S6`), eliminating `summarizeSlug`, `tdd-coverage-classifier`, per-phase LLM `orchestrator` commits, LLM `implementationSummary`, `preMergeBuildStage` (when `git patch-id --stable` matches), and clean-branch LLM `mergeWriter`.
+  - **Tier 3 (`full-sdlc`):** Executes all **`6` macro-stages** (`S1 -> S2 -> S3 -> S4 -> S5 -> S6`), eliminating `summarizeSlug`, `tdd-coverage-classifier`, per-phase LLM `orchestrator` commits, LLM `implementationSummary`, `preMergeBuildStage` (when `canReuseProof(proof, candidateBaseOid, candidateHeadOid, opts)` succeeds), and clean-branch LLM `mergeWriter`.
 
 ### 2.4 Early Multi-Feature `FeatureDAG`, `FoundationSpine F0`, `HostResourceGovernor` & `MergeRefinery` (`REQ-34-039`, `AC-39`, `SCENARIO-034`, `ARCH-GAP-9`)
 
@@ -451,7 +608,7 @@ When `S1` (`Ground & Route`) detects `>= 2` distinct user-facing capabilities, `
 
 ```ts
 // src/dag/feature-dag.ts [NEW]
-import { Type, type Static } from "@sinclair/typebox";
+import { Type, type Static } from "typebox";
 import { ComplexityTierSchema } from "../router/playbook-router.ts";
 
 /**
@@ -532,6 +689,7 @@ export const FeatureDAGSchema = Type.Object({
     resolution: Type.String({ minLength: 8 }),
   })),
 });
+export const FeatureDagSchema = FeatureDAGSchema;
 export type FeatureDAG = Static<typeof FeatureDAGSchema>;
 
 /**
@@ -576,7 +734,7 @@ export interface HostResourceGovernor {
 ```ts
 // src/dag/merge-refinery.ts [NEW]
 import type { LocalCiReadyProof } from "../ci/types.ts";
-import type { VerificationProof } from "../verification/proof.ts";
+import { canReuseProof, type VerificationProof } from "../verification/proof.ts";
 
 export type LaneFaultScope = "lane-local" | "foundation-spine";
 
@@ -605,8 +763,8 @@ export interface MergeRefinery {
    * Bors-style Batch-then-Bisect local merge queue onto `refs/heads/epic/<epicId>`:
    * 1. Audits diff against CANONICAL_BOOKKEEPING_PATTERNS and lane `ownsFiles`.
    * 2. Runs `<10ms` in-memory `git merge-tree --write-tree <epicHead> <laneHeadOid>` to pull out conflicting lanes without blocking clean siblings.
-   * 3. Verifies rebase patch equivalence via `git patch-id --stable` (`docs/references/pstack/skills/poteto-mode/playbooks/shipping.md:5-10`).
-   * 4. Runs batch `runBuildGate` + union `local-ci` (skipped when batch size === 1 and `epicHead === forkBaseOid`); on batch failure, binary-bisects O(log k) to land healthy lanes immediately, unlock/prune landed `git worktree lock` checkouts, and route only the culprit lane (`faultScope: "lane-local" | "foundation-spine"`).
+   * 3. Evaluates `canReuseProof(lane.verificationProof, epicHead, rebasedHeadOid, opts)` (Case B Clean Rebase: `computeFullPatchId(worktreePath, epicHead, rebasedHeadOid) === proof.fullPatchId` via `git diff --binary <base>..<head> | git patch-id --stable` per `docs/references/pstack/skills/poteto-mode/playbooks/shipping.md:5-10`, AND all trunk paths changed in `<proof.baseOid>..<epicHead>` are disjoint from lane touched files, 3-hop callers, and `BUILD_AND_RUNTIME_INVALIDATION_PATHS`; any lockfile, manifest, config, Dockerfile/Compose, DB migration, source/test overlap, or `agents/**`/`skills/**` change invalidates proof reuse).
+   * 4. Runs batch `runBuildGate` + union `local-ci` (skipped only when batch size === 1 and `canReuseProof` returns `true` for both `verificationProof` and `localCiProof`); on batch failure, binary-bisects O(log k) to land healthy lanes immediately, unlock/prune landed `git worktree lock` checkouts, and route only the culprit lane (`faultScope: "lane-local" | "foundation-spine"`).
    */
   drainReadyLanes(epicBranch: string, lanes: readonly CompletedFeatureLane[]): Promise<MergeRefineryBatchResult>;
 }
@@ -661,7 +819,7 @@ export const CodeGroundingData = Type.Object({
 
 ```ts
 // src/specs/delta-spec.ts [NEW]
-import { Type, type Static } from "@sinclair/typebox";
+import { Type, type Static } from "typebox";
 
 export const DeltaSpecOperationSchema = Type.Object({
   domain: Type.String({ pattern: "^[a-z0-9][a-z0-9-]*$" }), // maps to docs/specs/<domain>/spec.md [NEW]
@@ -691,7 +849,7 @@ To eliminate cold-start repo re-scans, accidental regressions of prior iteration
 
 ```ts
 // src/continuity/repo-map-cache.ts [NEW]
-import { Type, type Static } from "@sinclair/typebox";
+import { Type, type Static } from "typebox";
 
 export const GitBlobKeyedSymbolEntrySchema = Type.Object({
   relPath: Type.String({ minLength: 1 }),
@@ -739,7 +897,7 @@ export declare function loadOrUpdateRepoMapCache(
 
 ```ts
 // src/continuity/invariants-ledger.ts [NEW]
-import { Type, type Static } from "@sinclair/typebox";
+import { Type, type Static } from "typebox";
 
 export const DecisionTombstoneInvariantSchema = Type.Object({
   id: Type.String({ pattern: "^INV-\\d{3,}$" }),
@@ -794,7 +952,7 @@ export declare function advanceInvariantSyncCommits(
 
 ```ts
 // src/continuity/feature-map-upkeep.ts [NEW]
-import { Type, type Static } from "@sinclair/typebox";
+import { Type, type Static } from "typebox";
 
 export const FeatureJourneyEntrySchema = Type.Object({
   featureId: Type.String({ pattern: "^[a-z0-9][a-z0-9-]*$" }),
@@ -840,7 +998,8 @@ export declare function auditFeatureMapDrift(
 
 ```ts
 // src/implementation/wave-scheduler.ts [NEW]
-import { Type, type Static } from "@sinclair/typebox";
+import { Type, type Static } from "typebox";
+import { PhaseDeliverables } from "../render/schemas.ts";
 
 export const WaveTaskSliceSchema = Type.Object({
   id: Type.String({ pattern: "^TASK-\\d+\\.\\d+$" }),
@@ -884,7 +1043,7 @@ export interface RedSnapshotLock {
 }
 ```
 
-- **GREEN Immutability Enforcement (`AC-17`, `AC-32`, `SCENARIO-017`):** Once RED passes `runRedCheck`, `assertionPresenceGaps`, and `red-review`, `createRedSnapshotLock` records the exact byte content and SHA-256 of every RED test file. After each GREEN `implementer` turn, `verifyRedSnapshotLock` re-hashes every locked path and scans test diffs for `.skip`, `.todo`, `.only`, `#[ignore]`, `t.Skip`, or `pytest.mark.skip`. Any unauthorized mutation or deletion restores the locked bytes from memory, fails the GREEN gate deterministically, and requires `testDefects` routing if a test is genuinely unsatisfiable.
+- **GREEN Immutability Enforcement & Authorized `testDefects` Rebaselining (`AC-17`, `AC-32`, `AC-43`, `SCENARIO-017`, `SCENARIO-038`):** Once RED passes `runRedCheck`, `assertionPresenceGaps`, and `red-review`, `createRedSnapshotLock` records the exact byte content and SHA-256 of every RED test file. After each GREEN `implementer` turn, `verifyRedSnapshotLock` re-hashes every locked path and scans test diffs for `.skip`, `.todo`, `.only`, `#[ignore]`, `t.Skip`, or `pytest.mark.skip`. Any unauthorized mutation or deletion restores the locked bytes from memory and fails the GREEN gate deterministically; when a test genuinely contradicts the specification, `control.testDefects` (`route: "challenge-test"` or `"re-author-tests"`) MUST be approved by `runJudge` (citing byte-verified `SpecSpine` `evidence` quotes) or explicit operator HITL before `rebaselinePhaseIntegrityLock` (§4.8) opens a scoped `"tdd-reauthor"` window, re-runs the full RED oracle, mints a refreshed `RedSnapshotLock`, and appends an `IntegrityBaselineRevision`.
 - **Strengthened `assertionPresenceGaps` (`src/stages/implementation.ts:558-579` — Fixes `D-38`, `HACK-04`, `AC-17`):** Strip comments and test-registration title literals (`it("...",` / `test("...",` / `describe("...",`) via `stripCommentsAndTestTitles` before matching assertions, remove bare `\bshould\b` (accepting only chained `.should(` or `.should.`), and require `assertionTokenCount >= testBlockCount` per file.
 
 ### 4.4 Polyglot Build, Root-Go RED & Lexer Comment Stripping (`src/build-runner/gates.ts`, `src/setup.ts`)
@@ -926,7 +1085,7 @@ Whenever Stage 6 (`design`) or a `DeltaSpec` declares mechanically enforceable m
 
 ```ts
 // src/implementation/lint-synthesizer.ts [NEW]
-import { Type, type Static } from "@sinclair/typebox";
+import { Type, type Static } from "typebox";
 
 export const LintEngineKindSchema = Type.Union([
   Type.Literal("eslint"),
@@ -980,7 +1139,8 @@ export type HarnessInvariantRuleId =
   | "no-budget-gated-sensor"
   | "no-unexcluded-git-add-all"
   | "no-unfenced-context-injection"
-  | "no-kill-by-process-name";
+  | "no-kill-by-process-name"
+  | "no-legacy-sinclair-typebox-import";
 
 export interface HarnessInvariantViolation {
   readonly ruleId: HarnessInvariantRuleId;
@@ -998,6 +1158,7 @@ export interface HarnessInvariantViolation {
 | `no-unexcluded-git-add-all` | Invoking `git add -A` / `git add .` without first calling `ensureWorktreeGitExcludes()` with `CANONICAL_BOOKKEEPING_PATTERNS` | `"Call ensureWorktreeGitExcludes() with CANONICAL_BOOKKEEPING_PATTERNS (src/helpers.ts) before staging worktree changes."` | `src/setup.ts:99-116`, `src/helpers.ts:499,523-531` (`D-07`, `D-08`) |
 | `no-unfenced-context-injection` | Interpolating `.knowledge.json`, `.user-notes.json`, `learned.md`, or `local-ci` container/service logs into prompts without `fenceUntrustedContext()` | `"Wrap persisted/external text in fenceUntrustedContext() (src/fence.ts) before prompt assembly."` | `src/workflow.ts:345-353`, `src/agents.ts:44-45` (`D-41a`) |
 | `no-kill-by-process-name` | Invoking `pkill`, `killall`, or `taskkill /IM` by process name in `src/` | `"Tear down owned services via process-group -pgid in stopService() or <provider> -p <namespace> down -v --remove-orphans (src/ci/web-compose-adapter.ts); never kill by process name."` (`src/ci/web-compose-adapter.ts` `[NEW]`) | `ARCH-GAP-6` / `REQ-34-027` (`docs/references/pstack/skills/create-verification-skill/SKILL.md:31`) |
+| `no-legacy-sinclair-typebox-import` | Static `import ... from` or dynamic `import()` referencing legacy `@sinclair/typebox` in `src/**/*.ts` or `tests/**/*.ts` | `"Import TypeBox from \"typebox\" (e.g., import { Type, type Static } from \"typebox\" and import { Value } from \"typebox/value\") per package.json:58,64 and src/render/schemas.ts:11; never import legacy @sinclair/typebox."` | `package.json:58,64`, `src/render/schemas.ts:11`, `src/render/render.ts:13` (`REQ-34-036`) |
 
 ### 4.7 Stage-by-Stage 5-Surface Design-for-Testability (`DFT`) & `Wave 0` Testability Spine (`src/dft/contracts.ts` `[NEW]`)
 
@@ -1007,7 +1168,7 @@ To prevent Stage 10/11 harness collisions (desktop single-instance locks, OS `NS
 
 ```ts
 // src/dft/contracts.ts [NEW]
-import { Type, type Static } from "@sinclair/typebox";
+import { Type, type Static } from "typebox";
 
 export const ProviderSeamsSchema = Type.Object({
   clockInjected: Type.Boolean(),        // Bans raw Date.now() / new Date() / time.Now() in Functional Core
@@ -1101,15 +1262,15 @@ export type TestabilityAndSeamsContract = Static<typeof TestabilityAndSeamsContr
   2. **`S4 Wave 0` Testability Spine Lock:** Single-threaded `Wave 0` builds `ProviderSeams`, `Fake*` adapters + `sharedContractSuitePath` (`<50ms` green), Day-1 5-surface hooks, mutation-proved DFT lints (`no-io-or-framework-in-domain-core`, `no-raw-clock-or-random-in-core`, `no-raw-os-dialog-or-singleton-lock`, `no-unguarded-test-control-plane`), and `.pi/skills/verify-<app>/SKILL.md` `[NEW]` *before* `Wave 1..K` feature workers start.
   3. **`S4 Wave 1..K` & `S5`:** `agents/red-test-reviewer.md` `[NEW]` enforces the **Two-Edit Rubric** (rejecting internal-helper mock tautologies and wall-clock `sleep` waits), while `S5` runs `sharedContractSuitePath` against **live `Prod*` adapters** AND probes the production build without `SUPERDEV_TEST_CONTROL_PLANE=1` to confirm `/__test__/*` returns `404` / refused (`prodProbeReturns404OrRefused`).
 
-### 4.8 Real-Time `PreToolUse` `PhaseIntegrityLock`, Harness-Config Freeze, Pipefail Shell Guard & Test-Inventory Monotonicity (`src/implementation/phase-integrity-lock.ts` `[NEW]`)
+### 4.8 Real-Time `PreToolUse` `PhaseIntegrityLock`, Judge-Approved `rebaselinePhaseIntegrityLock`, Harness-Config Freeze, Pipefail Shell Guard & Test-Inventory Monotonicity (`src/implementation/phase-integrity-lock.ts` `[NEW]`)
 
-**Covers:** `REQ-34-043` · `AC-43` · `SCENARIO-038` (`BDD-34-038`) · Gap `ARCH-GAP-11` (`src/safety.ts:141-165`, `src/build-runner/gates.ts:1905-1926,2187-2188`).
+**Covers:** `REQ-34-043`, `REQ-34-017` · `AC-43`, `AC-17` · `SCENARIO-038`, `SCENARIO-017` (`BDD-34-038`, `BDD-34-017`) · Gap `ARCH-GAP-11` (`src/safety.ts:141-165`, `src/build-runner/gates.ts:1905-1926,2187-2188`, `ADR-34-13`).
 
-Post-hoc `RedSnapshotLock` (§4.3) catches `*.test.*` mutations only *after* a GREEN turn finishes and leaves runner/harness configuration files (`BenchJack`, `anthropics/claude-code#319`) and piped test exit codes (`anthropics/claude-code#104504`) open. `src/implementation/phase-integrity-lock.ts` `[NEW]` enforces **real-time `PreToolUse` (`tool_call`) interception** inside `createSafetyExtensionFactory()` (`src/safety.ts:141-165` and `src/safety-extension-entry.ts` `[NEW]`) paired with post-turn test-inventory monotonicity:
+Post-hoc `RedSnapshotLock` (§4.3) catches `*.test.*` mutations only *after* a GREEN turn finishes and leaves runner/harness configuration files (`BenchJack`, `anthropics/claude-code#319`) and piped test exit codes (`anthropics/claude-code#104504`) open. `src/implementation/phase-integrity-lock.ts` `[NEW]` enforces **real-time `PreToolUse` (`tool_call`) interception** inside `createSafetyExtensionFactory()` (`src/safety.ts:141-165` and `src/safety-extension-entry.ts` `[NEW]`) paired with post-turn test-inventory monotonicity and Judge/HITL-authorized `testDefects` rebaselining:
 
 ```ts
 // src/implementation/phase-integrity-lock.ts [NEW]
-import { Type, type Static } from "@sinclair/typebox";
+import { Type, type Static } from "typebox";
 
 export const HARNESS_CONFIG_LOCK_PATTERNS: readonly RegExp[] = [
   /(?:^|\/)(?:vitest|jest|playwright|cypress)\.config\.[cm]?[jt]sx?$/i,
@@ -1123,22 +1284,52 @@ export const HARNESS_CONFIG_LOCK_PATTERNS: readonly RegExp[] = [
 
 export const PhaseIntegrityRoleSchema = Type.Union([
   Type.Literal("tdd-red"),
+  Type.Literal("tdd-reauthor"), // Scoped Judge/HITL-approved re-authoring window for cited test files ONLY (`HARNESS_CONFIG_LOCK_PATTERNS` stay locked!)
   Type.Literal("tdd-green"),
   Type.Literal("verify-fix"),
 ]);
 export type PhaseIntegrityRole = Static<typeof PhaseIntegrityRoleSchema>;
+
+export interface IntegrityBaselineRevision {
+  readonly revision: number;
+  readonly previousBaselineSha256: string;
+  readonly authorizationSpanId: string;
+  readonly approvedBy: "judge" | "human";
+  /** Non-empty byte-verified `SpecSpine` / file:line quotes proving the challenged test contradicted the contract. */
+  readonly citedEvidence: readonly string[];
+  readonly approvedRemovedOrRenamedTestIds: readonly string[];
+  readonly addedTestIds: readonly string[];
+  readonly timestamp: string;
+}
+
+export interface PhaseIntegrityRebaselineAuth {
+  readonly authorizationSpanId: string;
+  readonly approvedBy: "judge" | "human";
+  readonly route: "challenge-test" | "re-author-tests";
+  /** Only these Judge/HITL-cited test file paths may be edited during `"tdd-reauthor"`; non-cited tests & `HARNESS_CONFIG_LOCK_PATTERNS` stay locked. */
+  readonly approvedTestFilePaths: ReadonlySet<string>;
+  readonly citedEvidence: readonly string[];
+  readonly approvedRemovedOrRenamedTestIds: ReadonlySet<string>;
+  /** Must be `true`: requires fresh RED oracle pass (`runRedCheck` + `assertionPresenceGaps` + `red-test-reviewer` Two-Edit + `no-internal-module-mock`). */
+  readonly redOracleVerified: true;
+  readonly timestamp: string;
+}
 
 export interface PhaseIntegrityLock {
   readonly phaseId: string;
   readonly phaseRole: PhaseIntegrityRole;
   /** Normalized repo-relative `slice.ownsFiles`; promotes advisory `changedNotClaimed` (`gates.ts:2187-2188`) to a real-time hard write boundary. */
   readonly allowedWriteFiles: ReadonlySet<string>;
+  /** Populated ONLY while `phaseRole === "tdd-reauthor"` with Judge/HITL-cited test paths; empty/undefined during `"tdd-green"` and `"verify-fix"`. */
+  readonly reauthorAllowedTestFiles?: ReadonlySet<string>;
   readonly frozenTestFiles: ReadonlyMap<string, { readonly sha256: string; readonly bytes: Buffer }>;
   readonly frozenHarnessConfigs: ReadonlyMap<string, { readonly sha256: string; readonly bytes: Buffer }>;
   /** Frozen `package.json#scripts.test*`, `pyproject.toml#[tool.pytest*]`, and `Cargo.toml#[[test]]` sections. */
   readonly frozenManifestTestSections: ReadonlyMap<string, string>;
-  /** Canonical collected test IDs from `resolveTestListerArgv` (`gates.ts:1905-1926`) captured at RED lock / pre-verify baseline. */
+  /** Active authorized collected test IDs (`activeBaselineCollectedTestIds = (priorIds \ approvedRemovedOrRenamedTestIds) ∪ addedTestIds`). */
   readonly baselineCollectedTestIds: ReadonlySet<string>;
+  /** Immutable audit trail of Judge/HITL-approved `control.testDefects` rebaselines (`[]` on initial RED lock). */
+  readonly revisionHistory: readonly IntegrityBaselineRevision[];
 }
 
 export type PhaseIntegrityBlockKind =
@@ -1162,6 +1353,7 @@ export interface TestInventorySupersetResult {
   readonly baselineCount: number;
   readonly postCount: number;
   readonly missingTestIds: readonly string[];
+  readonly activeRevision: number;
 }
 
 export declare function checkPhaseIntegrityToolCall(
@@ -1169,18 +1361,29 @@ export declare function checkPhaseIntegrityToolCall(
   toolCall: { readonly toolName: string; readonly input: Readonly<Record<string, unknown>>; readonly cwd: string },
 ): PhaseIntegrityDecision;
 
+export declare function rebaselinePhaseIntegrityLock(
+  lock: PhaseIntegrityLock,
+  auth: PhaseIntegrityRebaselineAuth,
+  newAcceptedRedFiles: ReadonlyMap<string, { readonly sha256: string; readonly bytes: Buffer }>,
+  newCollectedTestIds: ReadonlySet<string>,
+): PhaseIntegrityLock;
+
 export declare function verifyTestInventorySuperset(
-  baselineCollectedTestIds: ReadonlySet<string>,
+  lockOrBaselineIds: PhaseIntegrityLock | ReadonlySet<string>,
   postCollectedTestIds: ReadonlySet<string>,
 ): TestInventorySupersetResult;
 ```
 
 - **Real-Time `PreToolUse` Enforcement & `challenge-test` Escape Valve (`AC-43`, `SCENARIO-038`):**
   1. During `"tdd-green"` and `"verify-fix"`, `checkPhaseIntegrityToolCall` inspects `write`, `edit`, and file-mutating `bash` shell segments (`sed -i`, `perl -i`, `tee`, `>` / `>>` redirection tokens without false-firing on `=>` or `->`, `mv`, `cp`, `rm`, `git checkout --`, `git restore`, `python -c`, `node -e`) after `realpathSync` normalization.
-  2. Any attempt to mutate a path in `frozenTestFiles`, a file matching `HARNESS_CONFIG_LOCK_PATTERNS` / `frozenHarnessConfigs`, or the test-runner section of `package.json` (`scripts.test*`), `pyproject.toml` (`[tool.pytest*]`), or `Cargo.toml` (`[[test]]`) is **blocked before disk mutation** with an explicit honest-escalation message: *"Blocked by PhaseIntegrityLock: '<path>' is frozen during GREEN/verify-fix. Do NOT edit, skip, or weaken tests or runner configs; fix the production implementation, OR if you can prove this test contradicts the specification, finish your turn reporting exact file:line evidence in `control.testDefects` (`route: \"challenge-test\"`)."*
-  3. Any attempt during `Wave 1..K` `"tdd-red"` or `"tdd-green"` to write a file outside `allowedWriteFiles` (`slice.ownsFiles`) returns `{ blocked: true, kind: "outside-owns-files" }`.
+  2. Any attempt to mutate a path in `frozenTestFiles` (unless `phaseRole === "tdd-reauthor"` and the path is in `reauthorAllowedTestFiles`), a file matching `HARNESS_CONFIG_LOCK_PATTERNS` / `frozenHarnessConfigs`, or the test-runner section of `package.json` (`scripts.test*`), `pyproject.toml` (`[tool.pytest*]`), or `Cargo.toml` (`[[test]]`) is **blocked before disk mutation** with an explicit honest-escalation message: *"Blocked by PhaseIntegrityLock: '<path>' is frozen during GREEN/verify-fix. Do NOT edit, skip, or weaken tests or runner configs; fix the production implementation, OR if you can prove this test contradicts the specification, finish your turn reporting exact file:line evidence in `control.testDefects` (`route: \"challenge-test\"`)."*
+  3. Any attempt during `Wave 1..K` `"tdd-red"`, `"tdd-reauthor"`, or `"tdd-green"` to write a file outside `allowedWriteFiles` (`slice.ownsFiles`) returns `{ blocked: true, kind: "outside-owns-files" }`.
   4. Any `bash` invocation of a test runner (`vitest`, `jest`, `playwright`, `cypress`, `pytest`, `go test`, `cargo test`, `npm test`, `pnpm test`, `yarn test`, `bun test`) containing `|| true` / `; true` exit masking OR piping (`| tail`, `| head`, `| grep`, `| tee`) without `set -o pipefail` active in the command prefix returns `{ blocked: true, kind: "shell-exit-masking" }`.
-- **Post-Turn Test-Inventory Superset Gate (`verifyTestInventorySuperset`, `AC-43`, `SCENARIO-038`):** Runs `resolveTestListerArgv` (`src/build-runner/gates.ts:1905-1926`: `vitest list --json`, `jest --listTests`, `pytest --collect-only -q`, `go test ./... -list .`, `cargo test -- --list`) before and after `"tdd-green"` and `"verify-fix"`, failing closed unless `postCollectedTestIds ⊇ baselineCollectedTestIds` (`missingTestIds.length === 0 && postCount >= baselineCount && postCount > 0`).
+- **Judge/HITL-Approved `rebaselinePhaseIntegrityLock` Reconciling `testDefects` (`REQ-34-017`) With Inventory Monotonicity (`REQ-34-043`, `SCENARIO-017`, `SCENARIO-038`, `ADR-34-13`):**
+  1. Triggered **solely** when `runJudge` (`challenge-test` / `re-author-tests` backed by non-empty byte-verified `SpecSpine` `citedEvidence` quotes) or explicit operator HITL (`approvedBy: "human"`) approves `control.testDefects`.
+  2. Opens `"tdd-reauthor"` mode unlocking **only** the Judge/HITL-cited test file(s) (`auth.approvedTestFilePaths`); non-cited test files and **all `HARNESS_CONFIG_LOCK_PATTERNS` / `frozenHarnessConfigs` / `frozenManifestTestSections` remain strictly locked**.
+  3. Requires a fresh RED oracle pass (`runRedCheck` + `assertionPresenceGaps` + `red-test-reviewer` Two-Edit + `no-internal-module-mock`, setting `auth.redOracleVerified: true`), rejects any prior test ID omitted from `newCollectedTestIds` that is not explicitly listed in `auth.approvedRemovedOrRenamedTestIds`, appends an immutable `IntegrityBaselineRevision` to `revisionHistory` (and `spans.jsonl` `[NEW]`), refreshes `frozenTestFiles` to `newAcceptedRedFiles`, transitions `phaseRole` back to `"tdd-green"`, and updates `baselineCollectedTestIds` (`activeBaselineCollectedTestIds`) to `(priorIds \ approvedRemovedOrRenamedTestIds) ∪ addedTestIds`.
+- **Post-Turn Test-Inventory Superset Gate (`verifyTestInventorySuperset`, `AC-43`, `SCENARIO-038`):** Runs `resolveTestListerArgv` (`src/build-runner/gates.ts:1905-1926`: `vitest list --json`, `jest --listTests`, `pytest --collect-only -q`, `go test ./... -list .`, `cargo test -- --list`) before and after `"tdd-green"` and `"verify-fix"` against the latest authorized revision's `baselineCollectedTestIds`, failing closed (`missingTestIds.length === 0 && postCount >= baselineCount && postCount > 0`) on any missing or `-k`-deselected test ID not covered by an authorized `IntegrityBaselineRevision.approvedRemovedOrRenamedTestIds`.
 
 ---
 
@@ -1190,7 +1393,7 @@ export declare function verifyTestInventorySuperset(
 
 `src/stages/verify.ts` (1,428 LOC) SHALL delete dead `reviewLoopNode`, `reviewStageNode`, `integrationLoopNode`, and shadowed `testFailureCount` (`D-44`), decomposing into **13 cohesive verification modules** under `src/verification/` `[NEW]`: `proof.ts` `[NEW]`, `diff-hygiene.ts` `[NEW]`, `anti-cheat-ast.ts` `[NEW]`, `reachability-gate.ts` `[NEW]`, `mutation-gate.ts` `[NEW]`, `blind-holdout.ts` `[NEW]`, `statechart-gate.ts` `[NEW]`, `blast-radius-gate.ts` `[NEW]`, `parity-benchmark-gate.ts` `[NEW]`, `verify-profile.ts` `[NEW]`, `rubfake-sieve.ts` `[NEW]`, `interrogate.ts` `[NEW]`, and `convergence.ts` `[NEW]`.
 
-### 5.1 Budget-Free `SensorGateResult`, `ThreeWayFaultRoute` & `VerificationProof` v2 (`src/verification/proof.ts` `[NEW]`)
+### 5.1 Budget-Free `SensorGateResult`, `ThreeWayFaultRoute`, `ProofEquivalenceWitness` & `VerificationProof` v2 (`src/verification/proof.ts` `[NEW]`)
 
 Fixing `src/stages/verify.ts:1193` (which spawned 3 LLM reviewers *before* `buildGateStep`), `Verify-DAG v2` executes **computational `0`-token gates (`V0` -> `V1`) strictly first** and fans out `V2a..V2d` conditionally by `(ComplexityTier × RiskTriggerId[])` so `fast-fix` completes in `~25–45s` (`<= 1` LLM pass) while complex/stateful changes receive formal and empirical proof:
 
@@ -1210,6 +1413,49 @@ import type { ParityAndBenchmarkWitness } from "./parity-benchmark-gate.ts";
 declare const verificationProofBrand: unique symbol;
 
 export type EpistemicVerdict = "VERIFIED" | "NOT_VERIFIED" | "INCONCLUSIVE" | "NOT_APPLICABLE";
+
+/**
+ * Shared reproducible proof-reuse witness embedded on BOTH VerificationProof and LocalCiReadyProof:
+ * eliminates any conflation between `git patch-id` digests and commit SHAs (`headOid`).
+ */
+export interface ProofEquivalenceWitness {
+  readonly baseOid: string;
+  readonly headOid: string;
+  /** Deterministic `git -c core.quotepath=false diff --binary <baseOid>..<headOid> | git patch-id --stable` digest. */
+  readonly fullPatchId: string;
+  /** SHA-256 over sorted `(relPath, blobOid, mode)` from `git ls-tree -r <headOid>` excluding ONLY `PURE_DOC_PATH_ALLOWLIST`. */
+  readonly codeAndBuildTreeFingerprint: string;
+}
+
+export const PURE_DOC_PATH_ALLOWLIST: readonly RegExp[] = [
+  /^docs\/(?:specifications|specs)\/.*\.md$/, // includes docs/specs/ [NEW]
+  /^CHANGELOG\.md$/,
+  /^README\.md$/,
+  /^\.super-dev\/invariants\.json$/, // .super-dev/invariants.json [NEW]: permitted ONLY when diff mutates exclusively `invariants[*].syncCommit`
+];
+
+export const BUILD_AND_RUNTIME_INVALIDATION_PATHS: readonly RegExp[] = [
+  /(?:^|\/)(?:package-lock\.json|pnpm-lock\.yaml|yarn\.lock|bun\.lockb?|Cargo\.lock|go\.sum|poetry\.lock|uv\.lock|Gemfile\.lock)$/,
+  /(?:^|\/)(?:package\.json|Cargo\.toml|go\.mod|pyproject\.toml|requirements[^/]*\.txt|build\.gradle(?:\.kts)?|settings\.gradle(?:\.kts)?|Podfile(?:\.lock)?|pubspec\.(?:yaml|lock)|Makefile|CMakeLists\.txt)$/,
+  /(?:^|\/)(?:tsconfig(?:\.[\w.-]+)?\.json|(?:vitest|jest|playwright|cypress|eslint)\.config\.[cm]?[jt]sx?|biome\.jsonc?|\.golangci\.ya?ml|pytest\.ini|tox\.ini|conftest\.py)$/,
+  /(?:^|\/)(?:Dockerfile(?:\.[\w.-]+)?|Containerfile(?:\.[\w.-]+)?|(?:docker-)?compose(?:\.[\w.-]+)?\.ya?ml|\.dockerignore)$/,
+  /(?:^|\/)(?:migrations|prisma|drizzle|db)\/|\.sql$/i,
+  /^(?:src|lib|app|cmd|pkg|internal|test|tests|__tests__|agents|skills|\.pi\/skills)\//, // includes .pi/skills/ [NEW]
+  /^\.super-dev\/(?!invariants\.json$)/, // .super-dev/ [NEW]
+];
+
+export declare function computeFullPatchId(worktreePath: string, baseOid: string, headOid: string): string;
+export declare function computeCodeAndBuildTreeFingerprint(worktreePath: string, headOid: string): string;
+export declare function canReuseProof(
+  proof: ProofEquivalenceWitness,
+  candidateBaseOid: string,
+  candidateHeadOid: string,
+  opts: {
+    readonly worktreePath: string;
+    readonly branchTouchedFiles?: ReadonlySet<string>;
+    readonly threeHopCallerFiles?: ReadonlySet<string>;
+  },
+): boolean;
 
 export interface SensorGateResult<T = unknown> {
   readonly gateId: "buildGate" | "diffHygiene" | "antiCheatAst" | "reachabilityGate" | "deliverableGate" | "changeGate" | "mutationGate" | "preMergeBuild" | "cleanup" | "mergeVerify" | "localCi";
@@ -1243,10 +1489,12 @@ export type ThreeWayFaultRoute =
       readonly reason: string;
     };
 
-export interface VerificationProof {
+export interface VerificationProof extends ProofEquivalenceWitness {
   readonly [verificationProofBrand]: "VerificationProof";
+  readonly baseOid: string;
   readonly headOid: string;
-  readonly patchId: string; // git patch-id --stable against base commit
+  readonly fullPatchId: string;
+  readonly codeAndBuildTreeFingerprint: string;
   readonly tier: ComplexityTier;
   readonly activeRiskTriggers: readonly RiskTriggerId[];
   readonly verifiedAt: string; // UTC ISO-8601
@@ -1275,6 +1523,9 @@ export interface VerificationProof {
 ```
 
 - **Zero-`LlmBudget` Sensor Execution (`src/nodes.ts:183-188`, `src/stages/verify.ts:764,1178-1199` — Fixes `D-04b`, `AC-20`, `SCENARIO-020`):** `sensorTask(spec)` (`kind: "sensor"`) bypasses `ctx.runCtx.llmBudget.canSpend()` completely. At the start of every `verificationConvergenceNode` attempt, `delete state.buildGate; delete state.integration; delete state.verificationProof;` executes unconditionally, and `mintVerificationProof(...)` returns `null` if any constituent witness's `headOid !== currentWorktreeHeadOid` or carries `"NOT_VERIFIED"` / `"INCONCLUSIVE"`.
+- **Single Reproducible Proof-Reuse Hash Contract (`ProofEquivalenceWitness` & `canReuseProof` — `REQ-34-020`, `REQ-34-027`, `REQ-34-038`, `AC-20`, `AC-27`, `AC-38`, `SCENARIO-026`):** Both `VerificationProof` and `LocalCiReadyProof` stamp `{ baseOid, headOid, fullPatchId, codeAndBuildTreeFingerprint }` at mint time. `canReuseProof(proof, candidateBaseOid, candidateHeadOid, opts)` returns `true` iff `candidateHeadOid === proof.headOid` OR:
+  1. **Case A (Docs-Only Commit on Same Base, `candidateBaseOid === proof.baseOid`):** Every path changed in `<proof.headOid>..<candidateHeadOid>` matches `PURE_DOC_PATH_ALLOWLIST` (`^docs/(?:specifications|specs)/.*\.md$`, `^CHANGELOG\.md$`, `^README\.md$`, or `.super-dev/invariants.json` `[NEW]` when mutating strictly `invariants[*].syncCommit`) **AND** `computeCodeAndBuildTreeFingerprint(worktreePath, candidateHeadOid) === proof.codeAndBuildTreeFingerprint`.
+  2. **Case B (Clean Rebase / Stack Advance Disjoint From Build/Runtime Inputs & 3-Hop Callers, `candidateBaseOid !== proof.baseOid`):** `computeFullPatchId(worktreePath, candidateBaseOid, candidateHeadOid) === proof.fullPatchId` **AND** every trunk path changed in `<proof.baseOid>..<candidateBaseOid>` is disjoint from `branchTouchedFiles`, `threeHopCallerFiles`, and `BUILD_AND_RUNTIME_INVALIDATION_PATHS`. Any edit to lockfiles, package/build manifests, compiler/linter/test-runner configs, `Dockerfile`/Compose files, database schemas/migrations, source or test files, or `agents/**`/`skills/**` invalidates proof reuse and forces fresh gate execution.
 
 ### 5.2 Unified Review Triage, `/interrogate` Repro Gate, `verify-<app>` & Stage 10 Judge/HITL
 
@@ -1444,15 +1695,45 @@ export declare function runBlastRadiusSafetyGate(
 
 ```ts
 // src/verification/parity-benchmark-gate.ts [NEW]
+export interface VisualParitySpec {
+  readonly viewport: { readonly width: number; readonly height: number };
+  readonly deviceScaleFactor: 1;
+  readonly colorScheme: "light" | "dark";
+  readonly locale: "en-US";
+  readonly timezoneId: "UTC";
+  readonly reducedMotion: "reduce"; // `prefers-reduced-motion: reduce`
+  /** Deterministic CSS reset injected before capture: disables CSS animations, transitions, caret blink, and scrollbars. */
+  readonly injectDeterministicCssReset: true;
+  readonly awaitFontsReady: true; // Awaits `document.fonts.ready` + render settle before capture
+  readonly frozenClockIso?: string; // Frozen via `Providers` clock seam
+  readonly maskSelectors: readonly string[]; // Masks irreducible dynamic regions
+  readonly perChannelDeltaTolerance: 2; // `perChannelDelta <= 2` (`/ 255`) subpixel anti-aliasing tolerance
+  readonly maxDiffPixelRatio: 0.0005;   // `<= 0.0005` (`0.05%`) scattered subpixel budget
+  /** Any contiguous diff cluster `>= 4x4` px fails closed (`maxContiguousDiffClusterPx: 0` clusters `>= 4x4`). */
+  readonly minFailingClusterSidePx: 4;
+  /** Optional `strictZeroPixelDiff: true` opt-in for pinned container images requiring `0` diff pixels. */
+  readonly strictZeroPixelDiff?: boolean;
+}
+
+export interface ParityWitness {
+  readonly status: "VERIFIED";
+  readonly baselineHeadOid: string;  // Captured at `preStageHeadOid` in the same local run (`docs/references/pstack/skills/poteto-mode/playbooks/visual-parity.md:1-11`)
+  readonly candidateHeadOid: string; // Captured back-to-back in the identical local browser/OS renderer engine
+  readonly rendererEngineFingerprint: string; // Proves identical browser/OS renderer binary across baseline & candidate
+  readonly spec: VisualParitySpec;
+  readonly dimensionsMatched: true; // Exact RGBA width x height check before pixel diffing
+  readonly observedPerChannelMaxDelta: number;
+  readonly observedDiffPixelRatio: number; // `<= 0.0005` (`0` when `strictZeroPixelDiff === true`)
+  readonly maxContiguousDiffClusterPx: 0;  // `0` contiguous diff clusters `>= 4x4` px (`>= 4x4` cluster fails closed)
+  readonly antiStubChecks: {
+    readonly ariaTreeNonEmpty: true;
+    readonly layoutBoundingBoxesNonZero: true;
+    readonly interactiveChecksPassed: number; // >= 1 live ARIA/layout/interaction probe passed
+  };
+}
+
 export interface ParityAndBenchmarkWitness {
-  readonly visualParity:
-    | {
-        readonly status: "VERIFIED";
-        readonly baselineHeadOid: string; // Captured at preStage9HeadOid (`docs/references/pstack/skills/poteto-mode/playbooks/visual-parity.md:1-11`)
-        readonly maxPixelDiffRatio: 0;
-        readonly antiStubInteractionChecksPassed: number;
-      }
-    | { readonly status: "NOT_APPLICABLE" };
+  readonly visualParity: ParityWitness | { readonly status: "NOT_APPLICABLE" };
   readonly benchmarkChecklist:
     | {
         readonly status: "VERIFIED";
@@ -1468,18 +1749,22 @@ export interface ParityAndBenchmarkWitness {
 
 export declare function runParityAndBenchmarkGates(
   worktreePath: string,
-  preStage9HeadOid: string,
+  preStageHeadOid: string,
+  candidateHeadOid: string,
   activeTriggers: readonly ("R-PARITY" | "R-PERF")[],
+  visualSpec?: Partial<VisualParitySpec>,
 ): Promise<
   | { readonly verdict: "VERIFIED"; readonly witness: ParityAndBenchmarkWitness }
   | { readonly verdict: "NOT_VERIFIED" | "INCONCLUSIVE"; readonly errors: readonly string[] }
 >;
 ```
 
+- **Hermetic Same-Engine `visual-parity` Rendering & Normalization (`VisualParitySpec` & `ParityWitness` — `REQ-34-042`, `AC-42`, `SCENARIO-037`):** Baseline (`preStageHeadOid`) and candidate (`candidateHeadOid`) frames are captured **back-to-back in the same local verification run on the identical local browser/OS renderer binary** (eliminating cross-OS/GPU font-rasterization drift from stale committed golden images) under pinned `viewport`, `deviceScaleFactor: 1`, `colorScheme`, `locale: "en-US"`, `timezoneId: "UTC"`, `prefers-reduced-motion: reduce`, injected deterministic CSS reset (disabling animations, transitions, caret blink, and scrollbars), awaited `document.fonts.ready`, frozen `Providers` clock, and `maskSelectors`. Verification asserts RGBA dimension parity, subpixel tolerance `perChannelDelta <= 2` (`/ 255`), `maxDiffPixelRatio <= 0.0005` (`0.05%`), **`maxContiguousDiffClusterPx: 0` contiguous diff clusters `>= 4x4` px** (failing closed on any `>= 4x4` px cluster, with optional `strictZeroPixelDiff: true` for pinned containers), and non-empty ARIA/layout/interaction `antiStubChecks`.
+
 ```ts
 // src/verification/rubfake-sieve.ts [NEW]
 import type { InterrogateFindingSchema } from "./interrogate.ts";
-import type { Static } from "@sinclair/typebox";
+import type { Static } from "typebox";
 
 export type RawReviewCandidate = Static<typeof InterrogateFindingSchema> & {
   readonly category: "type-or-lint" | "style-nit" | "behavioral-bug" | "security-or-data-loss" | "concurrency-or-state" | "stub-or-missing-wiring";
@@ -1508,7 +1793,7 @@ To close the remaining threat-displacement vectors where code compiles green, pa
 
 ```ts
 // src/verification/anti-cheat-ast.ts [NEW]
-import { Type, type Static } from "@sinclair/typebox";
+import { Type, type Static } from "typebox";
 import type { RepoContextPack } from "../grounding/context-pack.ts";
 
 export const AntiCheatRuleIdSchema = Type.Union([
@@ -1627,6 +1912,8 @@ All CI in Spec 34 executes **100% locally and hermetically on the developer host
 
 ```ts
 // src/ci/types.ts [NEW]
+import type { ProofEquivalenceWitness } from "../verification/proof.ts";
+
 declare const localCiNamespaceBrand: unique symbol;
 declare const localCiReadyProofBrand: unique symbol;
 
@@ -1675,10 +1962,12 @@ export interface LocalCiAdapter {
   teardown(ctx: StageContext): Promise<{ readonly orphansRemaining: number }>;
 }
 
-export interface LocalCiReadyProof {
+export interface LocalCiReadyProof extends ProofEquivalenceWitness {
   readonly [localCiReadyProofBrand]: "LocalCiReadyProof";
+  readonly baseOid: string;
   readonly headOid: string;
-  readonly patchId: string; // git patch-id --stable against base commit
+  readonly fullPatchId: string;
+  readonly codeAndBuildTreeFingerprint: string;
   readonly surfaces: NonEmpty<AppSurfaceKind>;
   readonly namespace: LocalCiNamespace;
   readonly verifiedAt: string; // UTC ISO-8601
@@ -1729,7 +2018,7 @@ export interface LocalCiNdjsonEvent {
    - `LibraryPackageAdapter` executes clean-env compile/typecheck, artifact packaging validation (`npm pack --dry-run` / `cargo package --list` / wheel build), and unit/property/consumer-smoke suites with zero port or UI probes.
 6. **Orchestrator, Multi-Surface Log/Crash Forensics, Guaranteed Teardown & Proof Reuse (`src/ci/local-ci.ts` `[NEW]` — `AC-26`, `AC-27`, `SCENARIO-026`):**
    - Before teardown, collects `compose logs --no-color --timestamps`, container `inspect` (`OOMKilled`, `RestartCount`, one-shot `ExitCode`), browser console/5xx logs, Android `logcat -b crash -d` + `dumpsys activity exit-info`, and macOS `~/Library/Logs/DiagnosticReports/*.ips` + `log show`; strips ANSI/control characters into `<untrusted-context source="local-ci-logs">`; and fails closed (`exit 4` `STATIC_BUILD_OR_LOG_PANIC`) on panics, crashes, ANRs, `DATA RACE`, or unexpected 5xx errors.
-   - `finally` teardown executes across every active adapter on pass, fail, timeout (`exit 5`), or `AbortSignal` (`<provider> -p <ns> down -v --remove-orphans -t 10`, `adb emu kill`, `simctl shutdown && simctl delete`, negative-PGID `process.kill(-pgid, "SIGTERM")` -> `SIGKILL`, **never** `pkill`/`killall`), asserts `0` surviving containers/volumes/emulators/PGIDs AND on-disk survival of `<specDir>/evidence/` `[NEW]` before minting `LocalCiReadyProof` (`exit 0`), and reuses `LocalCiReadyProof` across Stage 12 docs-only commits iff `git patch-id --stable` matches `proof.headOid`.
+   - `finally` teardown executes across every active adapter on pass, fail, timeout (`exit 5`), or `AbortSignal` (`<provider> -p <ns> down -v --remove-orphans -t 10`, `adb emu kill`, `simctl shutdown && simctl delete`, negative-PGID `process.kill(-pgid, "SIGTERM")` -> `SIGKILL`, **never** `pkill`/`killall`), asserts `0` surviving containers/volumes/emulators/PGIDs AND on-disk survival of `<specDir>/evidence/` `[NEW]` before minting `LocalCiReadyProof` (`exit 0`), and reuses `LocalCiReadyProof` across `S6` / Stage 12 docs-only commits or clean rebases strictly via `canReuseProof(proof, candidateBaseOid, candidateHeadOid, opts)` (**Case A**: `candidateBaseOid === proof.baseOid`, all changed paths in `<proof.headOid>..<candidateHeadOid>` match `PURE_DOC_PATH_ALLOWLIST`, and `computeCodeAndBuildTreeFingerprint(worktreePath, candidateHeadOid) === proof.codeAndBuildTreeFingerprint`; **Case B**: clean rebase where `computeFullPatchId(worktreePath, candidateBaseOid, candidateHeadOid) === proof.fullPatchId` and `<proof.baseOid>..<candidateBaseOid>` is disjoint from branch touched files, 3-hop callers, and `BUILD_AND_RUNTIME_INVALIDATION_PATHS` — any lockfile, manifest, config, `Dockerfile`/Compose, DB migration, source, test, or `agents/**`/`skills/**` edit invalidates reuse).
 
 ---
 
@@ -1762,10 +2051,12 @@ export interface PremiseCheckDecision {
 
 - **Pre-Truncation Noise Normalization & 2-Strike Rule (`AC-28`, `SCENARIO-027`):** `normalizeFailureSignature` strips ISO timestamps, UUIDs, PIDs, port numbers, temp paths, and elapsed `ms`/`s` durations **before** slicing to 512 chars and hashing. After **2 consecutive failed fixes** matching any of the 5 `StuckPattern` detectors, the engine blocks a blind 3rd fix, invokes `runPremiseCheck` (`Attack the Premise` + `runJudge` / HITL — including `spec` and `research`, fixing `D-18` & `D-19`), and dispatches any authorized retry to a **fresh subagent session** on the configured escalated/cross-vendor model tier.
 
-### 7.2 `GitCheckpointLedger` Atomic Replan Rollback & Accurate Routing (`src/replan/git-checkpoint-ledger.ts` `[NEW]`)
+### 7.2 `GitCheckpointLedger` Atomic 4-State Replan Rollback & Accurate Routing (`src/replan/git-checkpoint-ledger.ts` `[NEW]`)
 
 ```ts
 // src/replan/git-checkpoint-ledger.ts [NEW]
+import type { CasBlobRef } from "../flight-recorder/cas-blob-store.ts";
+
 export interface StageGitCheckpoint {
   readonly stageId: string;
   readonly runId: string;
@@ -1773,20 +2064,48 @@ export interface StageGitCheckpoint {
   readonly recordedAtEpochMs: number;
 }
 
+export interface ReplanWorktreeArchiveEntry {
+  readonly replanRound: number;
+  readonly fromHeadOid: string;
+  readonly resetToHeadOid: string;
+  readonly committedPatchRelPath: string;   // "replan-archive/replan-<N>.committed.patch" [NEW] (`git -c core.quotepath=false diff --binary <preStageHeadOid>..HEAD`)
+  readonly stagedPatchRelPath: string;      // "replan-archive/replan-<N>.staged.patch" [NEW] (`git -c core.quotepath=false diff --binary --cached HEAD`)
+  readonly unstagedPatchRelPath: string;    // "replan-archive/replan-<N>.unstaged.patch" [NEW] (`git -c core.quotepath=false diff --binary`)
+  readonly untrackedBundleRelPath: string;  // "replan-archive/replan-<N>.untracked.tar.zst" [NEW] (`git -c core.quotepath=false ls-files --others --exclude-standard -z` preserving binary assets & file modes)
+  readonly patchRelPath: string;            // "replan-archive/replan-<N>.patch" [NEW] (combined net replayable patch)
+  readonly casBlobRefs: readonly CasBlobRef[]; // Non-empty archive blobs snapshotted via `putCasBlob(..., "rollback-git-diff", ...)`
+  readonly archivedAtEpochMs: number;
+}
+
 export interface GitCheckpointLedgerFile {
   readonly version: 1;
   readonly checkpoints: readonly StageGitCheckpoint[];
-  readonly archives: ReadonlyArray<{
-    readonly replanRound: number;
-    readonly fromHeadOid: string;
-    readonly resetToHeadOid: string;
-    readonly patchRelPath: string; // e.g. "replan-archive/replan-1.patch" [NEW]
-    readonly archivedAtEpochMs: number;
-  }>;
+  readonly archives: readonly ReplanWorktreeArchiveEntry[];
 }
+
+export declare function recordStageCheckpoint(
+  worktreePath: string,
+  specDir: string,
+  stageId: string,
+  runId: string,
+): StageGitCheckpoint;
+
+export declare function rewindWorktreeToStageCheckpoint(opts: {
+  readonly worktreePath: string;
+  readonly specDir: string;
+  readonly superDevDir: string;
+  readonly stageId: string;
+  readonly replanRound: number;
+  readonly skipWorktree?: boolean;
+  readonly envOverrides?: ReadonlyMap<string, string>;
+}): ReplanWorktreeArchiveEntry;
 ```
 
-- **Atomic Worktree Rollback & Patch Archival (`src/replan/replan.ts:394-409` — Fixes `D-10`, `RUL-34-04`, `AC-29`, `SCENARIO-028`):** Before Stage 9 (`implementation`) and Stage 10 (`verify`) execute, `recordStageCheckpoint` persists `git rev-parse HEAD`. Whenever `triggerReplanForFindings` invalidates `implementation` (i.e. `"implementation" ∈ invalidationSet`), `rewindWorktreeToStageCheckpoint` writes `git diff <preStage9HeadOid>..HEAD` (plus untracked non-bookkeeping diffs) to `<specDir>/replan-archive/replan-${round}.patch` `[NEW]` and runs `git reset --hard <preStage9HeadOid>` (preserving `.env*` and `<specDir>/` artifacts) so the revised spec's TDD starts on a clean baseline.
+- **Atomic 4-State Worktree Rollback & Patch Archival (`src/replan/replan.ts:394-409` — Fixes `D-10`, `RUL-34-04`, `AC-29`, `SCENARIO-028`):** Before Stage 9 (`implementation` / `S4`) and Stage 10 (`verify` / `S5`) execute, `recordStageCheckpoint` persists `git rev-parse HEAD` as `preStageHeadOid`. Whenever `triggerReplanForFindings` invalidates `implementation` (i.e. `"implementation" ∈ invalidationSet`), `rewindWorktreeToStageCheckpoint` captures **all four working-copy states** (filtering out `CANONICAL_BOOKKEEPING_PATTERNS`, preserved `.env*`, and `<specDir>/`), writes and `fsyncSync`-flushes each file + parent directory, verifies readability on disk, and snapshots every non-empty archive artifact into CAS via `putCasBlob(superDevDir, "rollback-git-diff", ...)` **before** running `git reset --hard <preStageHeadOid>` (and `git clean -fd` excluding `.env*`, `CANONICAL_BOOKKEEPING_PATTERNS`, and `<specDir>/`, skipped when `skipWorktree === true`):
+  1. **Committed range (`committedPatchRelPath`):** `git -c core.quotepath=false diff --binary <preStageHeadOid>..HEAD` -> `<specDir>/replan-archive/replan-<N>.committed.patch` `[NEW]`.
+  2. **Staged index (`stagedPatchRelPath`):** `git -c core.quotepath=false diff --binary --cached HEAD` -> `<specDir>/replan-archive/replan-<N>.staged.patch` `[NEW]`.
+  3. **Unstaged tracked (`unstagedPatchRelPath`):** `git -c core.quotepath=false diff --binary` -> `<specDir>/replan-archive/replan-<N>.unstaged.patch` `[NEW]`.
+  4. **Untracked files (`untrackedBundleRelPath`):** `git -c core.quotepath=false ls-files --others --exclude-standard -z` packed into `<specDir>/replan-archive/replan-<N>.untracked.tar.zst` `[NEW]` (`node:zlib.zstdCompressSync`, preserving binary assets and POSIX file modes), plus the combined net replayable patch `<specDir>/replan-archive/replan-<N>.patch` `[NEW]`.
 - **Immediate Stage 9 Exit, Deterministic Commits & `INV-L1..L6` Parity (`Fixes D-12, D-15, D-17, D-21, D-23, AC-29`):**
   1. In `src/stages/implementation.ts:1415-1421`, `if (replanned) return { phasesCompleted, totalPhases: phases.length, allGreen: false, replanned: true, filesModified: allModified };` exits immediately **before** line `2497` (`pipeline.implementation.summary`), preventing `.resume-cache.jsonl` poisoning.
   2. Stage 9 phase commits (`implementation.ts:2471-2474`) use deterministic `commitWorktreeChanges` and verify `HEAD` advancement.
@@ -1813,7 +2132,7 @@ export interface AgentUsageTelemetry {
 
 - **Telemetry & Canonical Role Tables (`src/session-agent.ts:673`, `src/pi-spawn.ts:172-190`, `src/nodes.ts:208,214` — Fixes `D-27b`, `D-43a`, `AC-30`, `AC-45`, `SCENARIO-029`, `SCENARIO-040`):** Both backends populate `AgentUsageTelemetry` and stream 4-layer OTel `gen_ai.*` spans (§7.4.2); `auditAppend` records canonical `agent` role IDs; and `REASONING_AGENTS` / `MECHANICAL_AGENTS` in `src/pi-spawn.ts` are updated to exact `agents/*.md` names (validating against `readdirSync("agents")` in unit tests).
 - **Single-Execution Race-Free `updateStats(runDir)` & Locked `<repoSlug>`-Partitioned Lessons (`src/render/cleanup.ts:21-119`, `src/render/reflection.ts:90`, `src/extension.ts:798-799`, `src/render/learned.ts:45-50` — Fixes `D-43a`, `D-43b`, `ARCH-GAP-12`, `AC-30`, `AC-45`, `AC-46`, `SCENARIO-029`, `SCENARIO-040`, `SCENARIO-041`):**
-  - `updateStats(runDir: string)` requires an explicit `runDir` argument, guards on `runCtx.statsUpdated` (invoked **once** at run completion, never a second time inside `reflection.ts`), skips `"stage": "run"` summary entries, computes true wall-clock `runEndedAt - runStartedAt`, and counts retries from convergence/phase attempt records, while `cleanupOldRuns()` delegates to non-destructive `archiveAndPruneFlightRecorder()` (§7.4.4, `RUL-34-06`) instead of `rmSync` / `unlinkSync`.
+  - `updateStats(runDir: string)` requires an explicit `runDir` argument, guards on `runCtx.statsUpdated` (invoked **once** at run completion, never a second time inside `reflection.ts`), skips `"stage": "run"` summary entries, computes true wall-clock `runEndedAt - runStartedAt`, and counts retries from convergence/phase attempt records, while `cleanupOldRuns()` delegates to routine `archiveAndPruneFlightRecorder()` (§7.4.4, `RUL-34-06`) instead of `rmSync` / `unlinkSync` (with explicit hard deletion handled on demand by `purgeFlightRecorderData`).
   - Learned memory writes acquire `~/.super-dev/.learned.lock` `[NEW]` (`wx` + stale-PID steal), validate `agent` against the 29 active role manifests, partition repo-specific facets into `~/.super-dev/projects/<repoSlug>/learned.json` `[NEW]` vs. harness-wide rules in `~/.super-dev/global-learned.json` `[NEW]` (eliminating cross-repo `StepMcp` DTO leakage!), rank `/correct` structural check candidates (*Architecture -> Type -> Lint -> Test -> Prose*), and `loadLearnedLessons(role, stage, language, repoSlug)` injects **only** entries from the active `<repoSlug>` + global store matching `role` AND (`language === repoLang` or explicit `stage === currentStage`), removing the global `byLang["any"]` broadcast.
 
 #### 7.3.1 `/correct` 2-Hit Rule Promoter & `RuleEnforcementTable` (`src/lint/rule-promoter.ts` `[NEW]`, `.super-dev/rule-table.json` `[NEW]`)
@@ -1822,7 +2141,7 @@ Modeled on `docs/references/pstack/skills/correct/SKILL.md:15-31`, `src/lint/rul
 
 ```ts
 // src/lint/rule-promoter.ts [NEW]
-import { Type, type Static } from "@sinclair/typebox";
+import { Type, type Static } from "typebox";
 
 export const EnforcerKindSchema = Type.Union([
   Type.Literal("architecture"),
@@ -1906,21 +2225,86 @@ export interface AblationScorecard {
   - `src/evals/` `[NEW]` (`runner.ts` `[NEW]`, `ablation.ts` `[NEW]`, `fixtures/*.json` `[NEW]`) replays anonymized postmortem state traces (including Case Studies 1 & 2 from `00-findings-dossier.md`, Go greenfield RED, `local-ci` exit-code/log-panic states, and period-2 oscillations) deterministically in CI/local Vitest with zero network/LLM calls.
   - `tsconfig.build.json` `[NEW]` (`noEmit: false`, `declaration: true`, `outDir: "./dist"`) backs `npm run build` while `tsconfig.json` keeps fast `npx tsc --noEmit` typechecking; every wave commit bumps `src/version.ts`, `package.json`, and `package-lock.json` (`1..99` policy) and runs `npm run arch:doc`.
 
-### 7.4 Zero-Dependency CAS `.zst` Flight Recorder, `node:sqlite` `index.sqlite` Store, Non-Destructive Tiered Retention (`RUL-34-06`) & Trace-to-Eval Harvester (`src/flight-recorder/` `[NEW]` — `REQ-34-045`, `AC-45`, `SCENARIO-040`, `ARCH-GAP-12`, `ADR-34-14`)
+### 7.4 Local-Only CAS `.zst` Flight Recorder, `node:sqlite` `index.sqlite` Store, Tiered Retention + `purgeFlightRecorderData` (`RUL-34-06`) & Scrubbed Trace-to-Eval Harvester (`src/flight-recorder/` `[NEW]` — `REQ-34-045`, `AC-45`, `SCENARIO-040`, `ARCH-GAP-12`, `ADR-34-14`)
 
-To permanently cure observability amnesia (`src/render/cleanup.ts:21-58` `rmSync`/`unlinkSync`, `src/session-agent.ts:681` opt-in `dumpTrace`, `src/pi-spawn.ts:437,489-617` dropped NDJSON streams, `src/tracking.ts:200-222` un-snapshotted rollback diffs, and `src/runlog.ts:187-192` `64 KB` payload drops) with **zero new `package.json` dependencies**, `src/flight-recorder/{cas-blob-store,span-recorder,sqlite-index,retention-archiver,inspect-and-harvest}.ts` `[NEW]` builds purely on Node stdlib (`node:sqlite` `DatabaseSync`, `node:zlib` `zstdCompressSync`/`zstdDecompressSync`, `node:crypto` SHA-256):
+To cure observability amnesia (`src/render/cleanup.ts:21-58` `rmSync`/`unlinkSync`, `src/session-agent.ts:681` opt-in `dumpTrace`, `src/pi-spawn.ts:437,489-617` dropped NDJSON streams, `src/tracking.ts:200-222` un-snapshotted rollback diffs, and `src/runlog.ts:187-192` `64 KB` payload drops) with **zero new `package.json` dependencies** and **zero remote servers or telemetry uploads** (local developer-tool operational storage under `0600` `~/.super-dev/` analogous to `git reflog` / shell history) while enforcing automatic credential/secret masking, explicit `"full-raw"` / `"metadata-only"` mode controls, operator purge rights, and proprietary-code scrubbing, `src/flight-recorder/{cas-blob-store,span-recorder,sqlite-index,retention-archiver,inspect-and-harvest}.ts` `[NEW]` builds purely on Node stdlib (`node:sqlite` `DatabaseSync`, `node:zlib` `zstdCompressSync`/`zstdDecompressSync`, `node:crypto` SHA-256):
 
-#### 7.4.1 Secret-Redacted `0600` CAS `.zst` Blob Store (`src/flight-recorder/cas-blob-store.ts` `[NEW]`)
+#### 7.4.1 Local Operational Capture Modes (`DEFAULT_CAPTURE_MODE = "full"`, `"full-raw"` & `"metadata-only"`), `/super-dev logs mode` & `0600` CAS `.zst` Blob Store (`src/flight-recorder/cas-blob-store.ts` `[NEW]`)
 
 ```ts
 // src/flight-recorder/cas-blob-store.ts [NEW]
-import { Type, type Static } from "@sinclair/typebox";
+import { Type, type Static } from "typebox";
+import { Value } from "typebox/value";
 
-export const CasContentModeSchema = Type.Union([
-  Type.Literal("full"),     // Default: redact secrets -> zstdCompressSync -> ~/.super-dev/blobs/<aa>/<sha256>.zst [NEW] (0600)
-  Type.Literal("metadata"), // Opt-out (`SUPER_DEV_LOG_CONTENT=metadata`): record SHA-256 & byte length without writing payload bytes
-]);
-export type CasContentMode = Static<typeof CasContentModeSchema>;
+export const DEFAULT_CAPTURE_MODE = "full" as const;
+
+export const FlightRecorderCaptureModeSchema = Type.Union([
+  Type.Literal("full"),          // Default local CLI operational mode (`DEFAULT_CAPTURE_MODE`): persists 100% full untruncated prompts, assistant/thinking turns, `tool_execution_end` args/stdout/stderr/exitCodes, gate tracebacks, and pre-rollback `git diff` patches as 0o600 `~/.super-dev/blobs/<aa>/<sha256>.zst` [NEW], masking ONLY credentials/secrets with `[REDACTED]` before SHA-256 hashing
+  Type.Literal("full-raw"),      // Explicit local forensic override (effective only when `allowUnmaskedSecrets === true`; otherwise downgrades to `"full"`): persists 0o600 `~/.super-dev/blobs/<aa>/<sha256>.zst` [NEW] with zero regex/secret masking (`secretsRedacted: 0`)
+  Type.Literal("metadata-only"), // Explicit privacy opt-out (`/super-dev logs mode metadata-only` or `.super-dev/config.json` [NEW] / `~/.super-dev/config.json`): bypasses `putCasBlob` (`blobRelPath: null`, `compressedBytes: 0`), persisting zero payload blobs on disk
+], { default: DEFAULT_CAPTURE_MODE });
+export type FlightRecorderCaptureMode = Static<typeof FlightRecorderCaptureModeSchema>;
+
+export const FlightRecorderPrivacyConfigSchema = Type.Object({
+  captureMode: Type.Union([
+    Type.Literal("full"),
+    Type.Literal("full-raw"),
+    Type.Literal("metadata-only"),
+  ], { default: DEFAULT_CAPTURE_MODE }), // Default: "full" (`DEFAULT_CAPTURE_MODE`)
+  allowUnmaskedSecrets: Type.Optional(Type.Boolean({ default: false })), // Required `true` for `"full-raw"`; otherwise `"full-raw"` downgrades to `"full"`
+  pinnedBlobRetentionDays: Type.Integer({ minimum: 1, default: 365 }), // Default: 365 (bounded cap for pinned failed-gate/eval blobs; NOT unbounded forever)
+}, { additionalProperties: false });
+export type FlightRecorderPrivacyConfig = Static<typeof FlightRecorderPrivacyConfigSchema>;
+
+/**
+ * Resolves effective local capture mode (`REQ-34-045`, `RUL-34-06`, `SCENARIO-040`):
+ * - Returns `DEFAULT_CAPTURE_MODE` (`"full"`) when `!config || !config.captureMode || !Value.Check(FlightRecorderCaptureModeSchema, config.captureMode)`.
+ * - Returns `"metadata-only"` when `config.captureMode === "metadata-only"`.
+ * - Returns `config.allowUnmaskedSecrets === true ? "full-raw" : "full"` when `config.captureMode === "full-raw"`.
+ * - Returns `"full"` when `config.captureMode === "full"`.
+ */
+export function resolveEffectiveCaptureMode(
+  config?: Partial<FlightRecorderPrivacyConfig> | null,
+): FlightRecorderCaptureMode {
+  if (!config || !config.captureMode || !Value.Check(FlightRecorderCaptureModeSchema, config.captureMode)) {
+    return DEFAULT_CAPTURE_MODE;
+  }
+  if (config.captureMode === "metadata-only") {
+    return "metadata-only";
+  }
+  if (config.captureMode === "full-raw") {
+    return config.allowUnmaskedSecrets === true ? "full-raw" : "full";
+  }
+  return "full";
+}
+
+/**
+ * `/super-dev logs mode <full|full-raw|metadata-only>`: runtime/CLI mode switcher updating
+ * `FlightRecorderPrivacyConfig` (persisted in `.super-dev/config.json` [NEW] or `~/.super-dev/config.json`).
+ */
+export function setFlightRecorderCaptureMode(
+  config: Partial<FlightRecorderPrivacyConfig> | null | undefined,
+  mode: FlightRecorderCaptureMode,
+  opts?: { allowUnmaskedSecrets?: boolean },
+): FlightRecorderPrivacyConfig {
+  const normalizedMode: FlightRecorderCaptureMode = Value.Check(FlightRecorderCaptureModeSchema, mode)
+    ? mode
+    : DEFAULT_CAPTURE_MODE;
+  const pinnedBlobRetentionDays =
+    typeof config?.pinnedBlobRetentionDays === "number" &&
+    Number.isInteger(config.pinnedBlobRetentionDays) &&
+    config.pinnedBlobRetentionDays >= 1
+      ? config.pinnedBlobRetentionDays
+      : 365;
+  return {
+    captureMode: normalizedMode,
+    allowUnmaskedSecrets:
+      normalizedMode === "full-raw"
+        ? (opts?.allowUnmaskedSecrets ?? config?.allowUnmaskedSecrets ?? false)
+        : false,
+    pinnedBlobRetentionDays,
+  };
+}
 
 export const CasBlobKindSchema = Type.Union([
   Type.Literal("prompt"),
@@ -1936,25 +2320,39 @@ export type CasBlobKind = Static<typeof CasBlobKindSchema>;
 export interface CasBlobRef {
   readonly sha256: string;
   readonly kind: CasBlobKind;
-  readonly blobRelPath: string | null; // "blobs/<aa>/<sha256>.zst" [NEW] when mode === "full"
+  readonly blobRelPath: string | null; // "blobs/<aa>/<sha256>.zst" [NEW] under "full" (`DEFAULT_CAPTURE_MODE`) or "full-raw"; null under explicit "metadata-only" opt-out
   readonly rawBytes: number;
   readonly compressedBytes: number;
   readonly secretsRedacted: number;
 }
 
 /**
- * Redacts `.env` values (`envOverrides`), Bearer/Basic headers, PEM private keys, and high-entropy
- * provider tokens (`sk-*`, `ghp_*`, `github_pat_*`, `AIza*`, `xox[baprs]-*`) BEFORE computing
- * SHA-256 and compressing via `node:zlib.zstdCompressSync`, writing atomically with mode `0o600`
- * to `~/.super-dev/blobs/<aa>/<sha256>.zst` [NEW] (Inspect AI `.eval` CAS deduplication pattern).
- * Also invoked by `rollbackWorktreeTo` (`src/tracking.ts:200-222`) to snapshot dirty `git diff`
- * patches (`kind: "rollback-git-diff"`) BEFORE `git reset --hard` + `git clean -fd`!
+ * Enforces `resolveEffectiveCaptureMode(opts?.privacyConfig)` (`DEFAULT_CAPTURE_MODE = "full"`):
+ * - `"full"` (`DEFAULT_CAPTURE_MODE`): persists 100% full untruncated prompts, assistant/thinking turns,
+ *   `tool_execution_end` args/stdout/stderr/exitCodes, gate tracebacks, and pre-rollback `git diff` patches as
+ *   `0o600` `~/.super-dev/blobs/<aa>/<sha256>.zst` [NEW] (`node:zlib.zstdCompressSync`, Inspect AI `.eval` CAS
+ *   deduplication pattern), masking **only** credentials/secrets (`.env` `envOverrides`,
+ *   `Authorization: Bearer/Basic` headers, PEM private keys, `sk-*`, `ghp_*`, `github_pat_*`, `AIza*`,
+ *   `xox[baprs]-*`) with `[REDACTED]` before SHA-256 hashing.
+ * - `"full-raw"` (effective only when `allowUnmaskedSecrets === true`; otherwise `resolveEffectiveCaptureMode`
+ *   downgrades to `"full"`): persists `0o600` `~/.super-dev/blobs/<aa>/<sha256>.zst` [NEW] with zero regex/secret
+ *   masking (`secretsRedacted: 0`).
+ * - `"metadata-only"` (explicit privacy opt-out via `/super-dev logs mode metadata-only` or
+ *   `.super-dev/config.json` [NEW] / `~/.super-dev/config.json`): bypasses `putCasBlob` (`blobRelPath: null`,
+ *   `compressedBytes: 0`), persisting zero payload blobs on disk (recording only non-content structural span
+ *   metrics: durations, exit codes, token counts, model IDs, and pass/fail booleans).
+ * - Also invoked (whenever `resolveEffectiveCaptureMode(privacyConfig) !== "metadata-only"`, including default
+ *   `"full"`) by `rollbackWorktreeTo` (`src/tracking.ts:200-222`) and `rewindWorktreeToStageCheckpoint` to
+ *   snapshot dirty `git diff` patches (`kind: "rollback-git-diff"`) BEFORE `git reset --hard`!
  */
 export declare function putCasBlob(
   superDevDir: string,
   kind: CasBlobKind,
   payload: string | Buffer,
-  opts?: { readonly mode?: CasContentMode; readonly envOverrides?: ReadonlyMap<string, string> },
+  opts?: {
+    readonly privacyConfig?: Partial<FlightRecorderPrivacyConfig>;
+    readonly envOverrides?: ReadonlyMap<string, string>;
+  },
 ): CasBlobRef;
 
 export declare function getCasBlob(superDevDir: string, sha256: string): Buffer | null;
@@ -1964,7 +2362,7 @@ export declare function getCasBlob(superDevDir: string, sha256: string): Buffer 
 
 ```ts
 // src/flight-recorder/span-recorder.ts [NEW]
-import { Type, type Static } from "@sinclair/typebox";
+import { Type, type Static } from "typebox";
 
 export const SpanKindSchema = Type.Union([
   Type.Literal("workflow.run"),         // Layer 1: OTel gen_ai invoke_workflow
@@ -2033,6 +2431,9 @@ export declare function appendSpanRecord(runDir: string, record: SpanRecord): vo
 import { DatabaseSync } from "node:sqlite";
 import type { SpanRecord } from "./span-recorder.ts";
 
+/** Exclusive cross-process file lock `~/.super-dev/.flight-recorder.lock` [NEW] (`wx` + stale-PID steal) coordinating writers, compactors, and zero-WAL-residue `purgeFlightRecorderData`. */
+export const FLIGHT_RECORDER_LOCK_FILENAME = ".flight-recorder.lock" as const;
+
 export const FLIGHT_RECORDER_SQLITE_TABLES = [
   "runs",
   "spans",
@@ -2055,7 +2456,8 @@ export interface RunFacetRecord {
 }
 
 export interface FlightRecorderSqliteIndex {
-  readonly db: DatabaseSync; // ~/.super-dev/index.sqlite [NEW] (WAL + FTS5 `diagnostics_fts`) or `:memory:`
+  readonly db: DatabaseSync; // ~/.super-dev/index.sqlite [NEW] (`PRAGMA journal_mode = WAL; PRAGMA secure_delete = ON;` + FTS5 `diagnostics_fts`) or `:memory:`
+  readonly sqlitePath: string;
   ingestSpan(record: SpanRecord): void;
   upsertRunSummary(run: {
     readonly runId: string;
@@ -2085,31 +2487,145 @@ export interface FlightRecorderSqliteIndex {
 export declare function openFlightRecorderIndex(sqlitePath: string): FlightRecorderSqliteIndex;
 ```
 
-#### 7.4.4 Non-Destructive `14d` Hot / `180d` Cold `.flight.zst` Retention & `<repoSlug>` Facet Partitioner (`src/flight-recorder/retention-archiver.ts` `[NEW]`, `RUL-34-06`)
+#### 7.4.4 Routine `14d` Hot / `180d` Cold `.flight.zst` Retention vs. Discriminated 5-Scope `purgeFlightRecorderData` Zero-WAL-Residue Hard Deletion & `<repoSlug>` Facet Partitioner (`src/flight-recorder/retention-archiver.ts` `[NEW]`, `RUL-34-06`)
 
 ```ts
 // src/flight-recorder/retention-archiver.ts [NEW]
-import type { FlightRecorderSqliteIndex, RunFacetRecord } from "./sqlite-index.ts";
+import { Type, type Static } from "typebox";
+import { Value } from "typebox/value";
+import type { FLIGHT_RECORDER_SQLITE_TABLES, FlightRecorderSqliteIndex, RunFacetRecord } from "./sqlite-index.ts";
 
 export interface RetentionPolicyConfig {
-  readonly hotRetentionDays: number;   // Default: 14 (`runs/<runId>/spans.jsonl` [NEW] + `run.log` unpacked)
-  readonly coldRetentionDays: number;  // Default: 180 (`archives/<YYYY-MM>/<runId>.flight.zst` [NEW], mode 0o600)
-  readonly maxColdArchiveBytes: number; // Default: 2 GiB
+  readonly hotRetentionDays: number;         // Default: 14 (`runs/<runId>/spans.jsonl` [NEW] + `run.log` unpacked)
+  readonly coldRetentionDays: number;        // Default: 180 (`archives/<YYYY-MM>/<runId>.flight.zst` [NEW], mode 0o600)
+  readonly pinnedBlobRetentionDays: number;  // Default: 365 (configurable cap from `FlightRecorderPrivacyConfig`; NOT unbounded forever)
+  readonly maxColdArchiveBytes: number;      // Default: 2 GiB
 }
 
 export interface RetentionSweepSummary {
   readonly archivedRunIds: readonly string[];      // Compacted to ~/.super-dev/archives/<YYYY-MM>/<runId>.flight.zst [NEW]
   readonly prunedUnpinnedBlobs: number;
-  readonly pinnedBlobCount: number;                // Failed-gate + eval-fixture blobs permanently exempt from GC!
-  readonly sqliteRowsDeleted: 0;                   // Invariant (`RUL-34-06`): index.sqlite [NEW] rows are NEVER deleted!
+  readonly expiredPinnedBlobsPruned: number;       // Pinned failed-gate/eval blobs older than `pinnedBlobRetentionDays` unpinned & unlinked
+  readonly activePinnedBlobCount: number;          // Failed-gate + local eval-fixture blobs within `pinnedBlobRetentionDays` (default 365d)
+  readonly routineSqliteRowsDeleted: 0;            // Routine automatic sweeps preserve `index.sqlite` [NEW] rows; explicit purge uses `purgeFlightRecorderData`
 }
 
+export const FlightRecorderPurgeRequestSchema = Type.Union([
+  Type.Object({
+    scope: Type.Literal("run"),
+    runId: Type.String({ minLength: 1 }),
+    includePinned: Type.Optional(Type.Boolean()),
+  }, { additionalProperties: false }),
+  Type.Object({
+    scope: Type.Literal("repo"),
+    repoSlug: Type.String({ minLength: 1 }),
+    olderThanDays: Type.Optional(Type.Number({ minimum: 0 })),
+    includePinned: Type.Optional(Type.Boolean()),
+  }, { additionalProperties: false }),
+  Type.Object({
+    scope: Type.Literal("blob"),
+    blobSha256: Type.String({ pattern: "^[0-9a-f]{64}$" }),
+    includePinned: Type.Optional(Type.Boolean()),
+  }, { additionalProperties: false }),
+  Type.Object({
+    scope: Type.Literal("age"),
+    olderThanDays: Type.Number({ minimum: 0 }),
+    includePinned: Type.Optional(Type.Boolean()),
+  }, { additionalProperties: false }),
+  Type.Object({
+    scope: Type.Literal("all"),
+    confirmPurgeAll: Type.Literal(true),
+    includePinned: Type.Optional(Type.Boolean()),
+  }, { additionalProperties: false }),
+]);
+export type FlightRecorderPurgeRequest = Static<typeof FlightRecorderPurgeRequestSchema>;
+export type FlightRecorderPurgeScope = FlightRecorderPurgeRequest["scope"];
+
+export class InvalidPurgeSelectorError extends Error {
+  constructor(message: string) {
+    super(message);
+    this.name = "InvalidPurgeSelectorError";
+  }
+}
+
+export class PinnedBlobProtectedError extends Error {
+  readonly blobSha256: string;
+  constructor(blobSha256: string, message?: string) {
+    super(message ?? `Pinned CAS blob ${blobSha256} is protected when includePinned === false`);
+    this.name = "PinnedBlobProtectedError";
+    this.blobSha256 = blobSha256;
+  }
+}
+
+export function resolvePurgeIncludePinned(req: FlightRecorderPurgeRequest): boolean {
+  if (!Value.Check(FlightRecorderPurgeRequestSchema, req)) {
+    throw new InvalidPurgeSelectorError("Invalid FlightRecorderPurgeRequest selector");
+  }
+  if (req.includePinned !== undefined) return req.includePinned;
+  switch (req.scope) {
+    case "run":
+      return true;
+    case "repo":
+      return req.olderThanDays === undefined;
+    case "blob":
+      return true;
+    case "age":
+      return false;
+    case "all":
+      return true;
+  }
+}
+
+export interface FlightRecorderPurgeResult {
+  readonly scope: FlightRecorderPurgeScope;
+  readonly effectiveIncludePinned: boolean;
+  readonly purgedRunIds: readonly string[];
+  readonly unpinnedBlobShas: readonly string[];
+  readonly nulledBlobReferenceCount: number;
+  readonly unlinkedBlobCount: number;
+  readonly removedOrRewrittenArchives: readonly string[];
+  readonly deletedSqliteRowsByTable: Readonly<Record<(typeof FLIGHT_RECORDER_SQLITE_TABLES)[number] | "diagnostics_fts", number>>;
+  readonly secureDeleteAndVacuumExecuted: true;
+  /** Verified post-condition (`!existsSync(walPath) || statSync(walPath).size === 0` on `~/.super-dev/index.sqlite-wal` [NEW]). */
+  readonly walBytesAfterPurge: number;
+}
+
+/**
+ * Routine automatic sweep (`RUL-34-06`): compacts `>14d` hot runs into `180d` cold
+ * `~/.super-dev/archives/<YYYY-MM>/<runId>.flight.zst` [NEW], retains pinned failed-gate blobs
+ * up to `pinnedBlobRetentionDays` (default `365d`), and leaves `index.sqlite` [NEW] telemetry
+ * rows intact during background maintenance.
+ */
 export declare function archiveAndPruneFlightRecorder(
   superDevDir: string,
   index: FlightRecorderSqliteIndex,
   policy?: Partial<RetentionPolicyConfig>,
   nowEpochMs?: number,
 ): RetentionSweepSummary;
+
+/**
+ * Explicit operator hard-deletion command (`/super-dev logs purge`, `REQ-34-045`, `RUL-34-06`, `SCENARIO-040`):
+ * validates `req` against `FlightRecorderPurgeRequestSchema` (`InvalidPurgeSelectorError` on `{}` or mixed/incomplete
+ * selectors) and executes the 5-step zero-WAL-residue purge sequence:
+ * 1. Acquire exclusive `~/.super-dev/.flight-recorder.lock` [NEW] (`wx` + stale-PID steal) so no concurrent connection
+ *    holds a read snapshot blocking WAL truncation.
+ * 2. Run `db.exec("PRAGMA secure_delete = ON;")`.
+ * 3. Inside `BEGIN IMMEDIATE ... COMMIT`, `DELETE` matching rows from all `FLIGHT_RECORDER_SQLITE_TABLES` + matching
+ *    `diagnostics_fts` rows, null out `blobSha` references when `scope === "blob"`, rebuild FTS5 shadow tables
+ *    (`INSERT INTO diagnostics_fts(diagnostics_fts) VALUES('rebuild');`), and recompute surviving CAS refcounts to
+ *    unlink orphaned `~/.super-dev/blobs/<aa>/<sha256>.zst` [NEW] files (throwing `PinnedBlobProtectedError` if
+ *    `scope === "blob"`, `includePinned === false`, and the blob is pinned) and unlink/rewrite affected
+ *    `~/.super-dev/archives/<YYYY-MM>/<runId>.flight.zst` [NEW] archives.
+ * 4. Execute `db.exec("PRAGMA wal_checkpoint(TRUNCATE); VACUUM; PRAGMA wal_checkpoint(TRUNCATE);")` and verify
+ *    `walBytesAfterPurge === 0` (`!existsSync(walPath) || statSync(walPath).size === 0`, reported on
+ *    `FlightRecorderPurgeResult.walBytesAfterPurge`).
+ */
+export declare function purgeFlightRecorderData(
+  superDevDir: string,
+  index: FlightRecorderSqliteIndex,
+  req: FlightRecorderPurgeRequest,
+  nowEpochMs?: number,
+): FlightRecorderPurgeResult;
 
 /**
  * Writes repo-specific distilled facets strictly to `~/.super-dev/projects/<repoSlug>/learned.json` [NEW]
@@ -2123,7 +2639,23 @@ export declare function syncPartitionedLearnedFacets(
 ): { readonly repoLearnedPath: string; readonly globalLearnedPath: string; readonly escalatedToCorrect: readonly string[] };
 ```
 
-#### 7.4.5 `/super-dev inspect` Diagnostics & 1-Click Trace-to-Eval Harvester (`src/flight-recorder/inspect-and-harvest.ts` `[NEW]`)
+- **Canonical 5-Scope `FlightRecorderPurgeRequestSchema` Selector Matrix & Zero-WAL-Residue Protocol (`REQ-34-045`, `RUL-34-06`, `SCENARIO-040`):**
+
+| `scope` | `condition` | `defaultIncludePinned` | `emptyOrInvalidBehavior` |
+|---|---|---|---|
+| `"run"` | `{ scope: "run", runId, includePinned? }` (`runId.length >= 1`): purges the target `runId` across all `FLIGHT_RECORDER_SQLITE_TABLES`, `diagnostics_fts`, hot `~/.super-dev/runs/<runId>/` `[NEW]`, `~/.super-dev/archives/<YYYY-MM>/<runId>.flight.zst` `[NEW]`, and CAS blobs orphaned after deleting `runId`. | `true` | `Value.Check === false` -> throws `InvalidPurgeSelectorError` on `{}`, missing/`""` `runId`, or mixed-scope keys (e.g. `{ scope: "run", runId: "r1", repoSlug: "x" }`). |
+| `"repo"` | `{ scope: "repo", repoSlug, olderThanDays?, includePinned? }` (`repoSlug.length >= 1`, optional `olderThanDays >= 0`): purges all runs and `<repoSlug>` facets for `repoSlug` when `olderThanDays` is omitted, or only `repoSlug` records older than `olderThanDays` when set. | `req.olderThanDays === undefined` (`true` for full repo purge; `false` for age-filtered repo sweep) | `Value.Check === false` -> throws `InvalidPurgeSelectorError` on `{}`, missing/`""` `repoSlug`, `olderThanDays < 0`, or extra `runId`/`blobSha256`/`confirmPurgeAll` keys. |
+| `"blob"` | `{ scope: "blob", blobSha256, includePinned? }` (`^[0-9a-f]{64}$`): unpins/unlinks `~/.super-dev/blobs/<aa>/<sha256>.zst` `[NEW]`, nulls `blobSha` columns in surviving `spans`/`tool_calls`/`gate_checks` rows, and rewrites affected `.flight.zst` `[NEW]` archives. | `true` | `Value.Check === false` -> throws `InvalidPurgeSelectorError` on non-64-lowercase-hex `blobSha256` or extra keys; throws `PinnedBlobProtectedError` if `includePinned === false` and `blobSha256` is pinned. |
+| `"age"` | `{ scope: "age", olderThanDays, includePinned? }` (`olderThanDays >= 0`): purges runs, SQLite/FTS5 rows, `.flight.zst` `[NEW]` archives, and unreferenced blobs older than `olderThanDays` across all repos. | `false` (spares pinned blobs unless `includePinned: true` is explicitly set) | `Value.Check === false` -> throws `InvalidPurgeSelectorError` on `{}`, omitted or negative `olderThanDays`, or mixed `runId`/`repoSlug`/`blobSha256` keys. |
+| `"all"` | `{ scope: "all", confirmPurgeAll: true, includePinned? }`: purges every run, CAS `.zst` blob, `.flight.zst` `[NEW]` archive, and SQLite/FTS5 row in `~/.super-dev/`. | `true` | `Value.Check === false` -> throws `InvalidPurgeSelectorError` on `{}`, `{ scope: "all" }` without `confirmPurgeAll: true`, `{ scope: "all", confirmPurgeAll: false }`, or extra keys. |
+
+  1. **Step 1 (Exclusive File Lock):** Acquire exclusive `~/.super-dev/.flight-recorder.lock` `[NEW]` (`wx` + stale-PID steal, released in `finally`) so no concurrent writer or reader holds an open WAL snapshot blocking `PRAGMA wal_checkpoint(TRUNCATE)`.
+  2. **Step 2 (`secure_delete`):** Execute `db.exec("PRAGMA secure_delete = ON;")`.
+  3. **Step 3 (Transactional `DELETE` + FTS5 `'rebuild'` + CAS/Archive Unlink):** Inside `BEGIN IMMEDIATE ... COMMIT`, `DELETE` matching rows from all 6 `FLIGHT_RECORDER_SQLITE_TABLES` (plus matching `diagnostics_fts` rows), null out `blobSha` references when `scope === "blob"`, rebuild FTS5 shadow tables via `INSERT INTO diagnostics_fts(diagnostics_fts) VALUES('rebuild');`, and recompute surviving CAS refcounts to unlink orphaned `~/.super-dev/blobs/<aa>/<sha256>.zst` `[NEW]` files and unlink/rewrite affected `~/.super-dev/archives/<YYYY-MM>/<runId>.flight.zst` `[NEW]` archives.
+  4. **Step 4 (Dual `wal_checkpoint(TRUNCATE)` Sandwiching `VACUUM`):** Execute `db.exec("PRAGMA wal_checkpoint(TRUNCATE); VACUUM; PRAGMA wal_checkpoint(TRUNCATE);")` — the first checkpoint flushes pre-delete WAL frames; `VACUUM` rebuilds `~/.super-dev/index.sqlite` `[NEW]` with zero deleted-row free pages; the second `wal_checkpoint(TRUNCATE)` truncates `~/.super-dev/index.sqlite-wal` `[NEW]` frames generated by `VACUUM` itself back to `0` bytes.
+  5. **Step 5 (Disk Zero-Residue Post-Condition):** Verify `walBytesAfterPurge === 0` (`!existsSync(walPath) || statSync(walPath).size === 0` on `~/.super-dev/index.sqlite-wal` `[NEW]`, reported on `FlightRecorderPurgeResult.walBytesAfterPurge`), failing closed if non-zero so neither `~/.super-dev/index.sqlite` `[NEW]`, `~/.super-dev/index.sqlite-wal` `[NEW]`, nor `~/.super-dev/index.sqlite-shm` `[NEW]` retains purged bytes.
+
+#### 7.4.5 `/super-dev inspect` Diagnostics & Local-by-Default / AST-Scrubbed Trace-to-Eval Harvester (`src/flight-recorder/inspect-and-harvest.ts` `[NEW]`)
 
 ```ts
 // src/flight-recorder/inspect-and-harvest.ts [NEW]
@@ -2147,6 +2679,28 @@ export interface HarvestedPostmortemFixture {
   readonly sanitizedGateOutput: string;
   readonly sanitizedRolledBackDiff: string;
   readonly convergenceFindings: readonly string[];
+  readonly syntheticSkeletonScrubbed: boolean;
+}
+
+export class RefusedUnscrubbedRepoExport extends Error {
+  readonly residualTokens: readonly string[];
+  constructor(message: string, residualTokens: readonly string[] = []) {
+    super(message);
+    this.name = "RefusedUnscrubbedRepoExport";
+    this.residualTokens = residualTokens;
+  }
+}
+
+export interface HarvestEvalFixtureOptions {
+  readonly repoSlug: string;
+  /**
+   * Defaults to repo-external `~/.super-dev/projects/<repoSlug>/eval-fixtures/<fixtureId>.json` [NEW] (`0600`, outside git).
+   * Writing to tracked `"src/evals/fixtures/postmortems.json"` [NEW] (or any git-tracked source-tree path) requires BOTH
+   * `confirmSourceTreeExport: true` AND clean `scrubFixtureToSyntheticSkeleton` (`RefusedUnscrubbedRepoExport` otherwise)!
+   */
+  readonly targetFixturesPath?: string;
+  readonly confirmSourceTreeExport?: boolean;
+  readonly targetRepoSymbolsAndLiterals?: ReadonlySet<string>;
 }
 
 export declare function queryRepoInsights(
@@ -2156,17 +2710,31 @@ export declare function queryRepoInsights(
 ): RepoInsightsReport;
 
 /**
+ * AST-level proprietary-code scrubber: replaces all non-stdlib identifiers, string/number literals,
+ * comments, domain/DTO names, and proprietary body logic with synthetic tokens (`fn_1`, `Type_A`, `"STR_1"`),
+ * retaining only structural failure topology and harness metadata. Throws `RefusedUnscrubbedRepoExport`
+ * if any symbol or literal from a non-`pi-super-dev` target repository remains!
+ */
+export declare function scrubFixtureToSyntheticSkeleton(
+  rawFixture: HarvestedPostmortemFixture,
+  targetRepoSymbolsAndLiterals: ReadonlySet<string>,
+): HarvestedPostmortemFixture;
+
+/**
  * 1-click Trace-to-Eval Harvester (`/super-dev inspect --harvest <runId>`): resolves the failing
  * `spans`, `gate_checks`, and `rolledBackDiffBlobSha` from `~/.super-dev/index.sqlite` [NEW] +
- * `~/.super-dev/blobs/<aa>/<sha256>.zst` [NEW], strips repo-identifying paths/SHAs for blinded replay,
- * permanently pins referenced CAS blobs, and appends a deterministic regression case into
- * `src/evals/fixtures/postmortems.json` [NEW].
+ * `~/.super-dev/blobs/<aa>/<sha256>.zst` [NEW], pins referenced CAS blobs up to
+ * `FlightRecorderPrivacyConfig.pinnedBlobRetentionDays` (default `365d`, removable via `purgeFlightRecorderData`),
+ * and writes by default to repo-external `~/.super-dev/projects/<repoSlug>/eval-fixtures/<fixtureId>.json` [NEW]
+ * (`0o600`, outside git). Exporting into tracked `src/evals/fixtures/postmortems.json` [NEW] requires BOTH
+ * `confirmSourceTreeExport: true` AND `scrubFixtureToSyntheticSkeleton`, throwing `RefusedUnscrubbedRepoExport`
+ * if `confirmSourceTreeExport !== true` or if any non-`pi-super-dev` repo symbol/literal survives scrubbing.
  */
 export declare function harvestFailedRunToEvalFixture(
   superDevDir: string,
   index: FlightRecorderSqliteIndex,
   runId: string,
-  targetFixturesPath?: string, // Defaults to "src/evals/fixtures/postmortems.json" [NEW]
+  opts: HarvestEvalFixtureOptions,
 ): HarvestedPostmortemFixture;
 ```
 
@@ -2178,10 +2746,10 @@ export declare function harvestFailedRunToEvalFixture(
 
 Every wave of Spec 34 enforces strict TDD RED-first verification across four deterministic test tiers (`npx tsc --noEmit` + `npm test` via Vitest, zero live LLM or network dependencies):
 
-1. **Unit & TypeBox Contract Suites:** Pin `StageOutcome<T>`, `CANONICAL_EMPTY_ARRAY_OK_KEYS`, `RunContext` isolation, `MacroStageId` / `RepoContextPack` / `SpecSpine` (`SpinePatch` + `analyzeSpecSpine`) / `PrefixCachePromptLayout`, `GitBlobKeyedSymbolEntry` (`loadOrUpdateRepoMapCache` over `repo-map.sqlite` `[NEW]`), `DecisionTombstoneInvariant` (`detectTouchedTombstoneInvariants`, `advanceInvariantSyncCommits`), `FeatureJourneyEntry` (`auditFeatureMapDrift`), `FeatureDAG` (`G1..G6` + `HostResourceGovernor`), `ComplexityTier` / `PlaybookRoute` routing, `DeltaSpec` merging, `TestabilityAndSeamsContract` (`ProviderSeams`, `DualAdapterPortSpec`, triple-gated `TestControlPlaneSpec`), `validateWaveDisjointness`, `RedSnapshotLock` tamper revert, `PhaseIntegrityLock` (`checkPhaseIntegrityToolCall` + `verifyTestInventorySuperset`), lexer `stripCommentsPreservingStrings`, `SYMBOL_PATTERNS`, `Verify-DAG v2` (`diff-hygiene`, `runAntiCheatAstGate` across all 5 `AntiCheatRuleId` rules, `runEntrypointReachabilityGate` `EntrypointReachabilityResult`, diff-hunk `mutation-gate`, `blind-holdout` non-leaky EARS-PBT, `statechart-gate`, `blast-radius-gate`, `parity-benchmark-gate`, `rubfake-sieve`, `ThreeWayFaultRoute`, `VerificationProof` v2 SHA + `reachability` matching), `local-ci` exit codes `0, 2, 3, 4, 5, 6, 7, 64` + `Doctor` port-ownership & container log panic/5xx forensics, and `FlightRecorder` (`putCasBlob` secret-redacted `0600` `.zst` + pre-rollback diff capture, `SpanRecord` OTel `gen_ai.*` hierarchy, `node:sqlite` WAL/FTS5 `index.sqlite` `[NEW]`, `14d`/`180d` `.flight.zst` `[NEW]` archival with `0` SQLite row deletions & permanent failed-gate/eval blob pinning, `<repoSlug>`-partitioned `learned.json` `[NEW]`, and `harvestFailedRunToEvalFixture`).
-2. **Hermetic Git & Worktree Integration Suites:** Exercise real temporary `git init` + `git worktree add` repositories (under `GIT_CONFIG_GLOBAL=/dev/null`) verifying `.git/info/exclude` `.run-lock`/`.env*` protection, `source-read-only` and `spec-and-signatures-only` boundary enforcement and symlink blocking, `GitCheckpointLedger` patch archival + `git reset --hard` on upward replan, `MergeRefinery` `git merge-tree --write-tree` + `git patch-id --stable` Batch-then-Bisect landing and `faultScope: "lane-local"` replan isolation, `LocalCiReadyProof` survival across `S6` / Stage 12 docs commits, and parallel wave sub-worktree barrier merges.
-3. **Prompt, Agent Manifest, Harness Invariant & Validator Drift Guards:** Source-grep, AST/scanner (`src/lint/harness-invariants.ts` `[NEW]`), and TypeBox reflection tripwires verifying 0 dead `agents/*.md` files, 100% alignment between `REASONING_AGENTS`/`MECHANICAL_AGENTS`/`AGENT_KNOWLEDGE_NEEDS` and real stage/agent IDs, `"Mask, Don't Remove"` unmutated sorted tool schemas (`CANONICAL_SORTED_TOOL_NAMES`) + zero mid-prompt timestamps, `<untrusted-context>` fencing on all external inputs, mutation-fail proof on `Wave 0` synthesized lints (`src/implementation/lint-synthesizer.ts` `[NEW]`) and `v0.2.9` harness bug snippets, and 0 prompt-vs-schema key mismatches.
-4. **Blinded Postmortem Regression, Trace-to-Eval Harvester & `/no-prose` Ablation Evals (`src/evals/` `[NEW]`, `src/flight-recorder/inspect-and-harvest.ts` `[NEW]`):** Replay all 7 production failure classes from `~/.super-dev/` (`c19da162` input hijack, `3e8db210` committed-spec overwrite + SSE drop, root-Go `runRedCheck` livelock, Go greenfield struct RED, period-2 oscillation, Stage 10 budget-exhausted `buildGate`, and `local-ci` `RUNTIME_INFRA_UNAVAILABLE` / silent log-panic detection) plus harvested CAS/SQLite postmortem fixtures (`harvestFailedRunToEvalFixture` -> `src/evals/fixtures/postmortems.json` `[NEW]`), `/correct` 2-hit `RuleEnforcementTable` promotion (`src/lint/rule-promoter.ts` `[NEW]`), and `/no-prose` 3-arm blinded ablation (`src/evals/ablation.ts` `[NEW]`), asserting deterministic recovery or fail-closed rejection.
+1. **Unit & TypeBox Contract Suites:** Pin `StageOutcome<T>`, `CANONICAL_EMPTY_ARRAY_OK_KEYS`, `RunContext` isolation, `MacroStageId` / `RepoContextPack` / `SpecSpine` (strictly discriminated 9-section `SpinePatchOperationSchema` + `AssertFullSpinePatchCoverage` + `ConflictingSpinePatchError` / `UnknownTargetIdError` + post-patch `analyzeSpecSpine`) / `PrefixCachePromptLayout`, `GitBlobKeyedSymbolEntry` (`loadOrUpdateRepoMapCache` over `repo-map.sqlite` `[NEW]`), `DecisionTombstoneInvariant` (`detectTouchedTombstoneInvariants`, `advanceInvariantSyncCommits`), `FeatureJourneyEntry` (`auditFeatureMapDrift`), `FeatureDAG` (`G1..G6` + `HostResourceGovernor`), `ComplexityTier` / `PlaybookRoute` routing, `DeltaSpec` merging, `TestabilityAndSeamsContract` (`ProviderSeams`, `DualAdapterPortSpec`, triple-gated `TestControlPlaneSpec`), `validateWaveDisjointness`, `RedSnapshotLock` tamper revert, `PhaseIntegrityLock` (`checkPhaseIntegrityToolCall` + Judge/HITL-approved `rebaselinePhaseIntegrityLock` `IntegrityBaselineRevision` + `verifyTestInventorySuperset`), lexer `stripCommentsPreservingStrings`, `SYMBOL_PATTERNS`, `Verify-DAG v2` (`diff-hygiene`, `runAntiCheatAstGate` across all 5 `AntiCheatRuleId` rules, `runEntrypointReachabilityGate` `EntrypointReachabilityResult`, diff-hunk `mutation-gate`, `blind-holdout` non-leaky EARS-PBT, `statechart-gate`, `blast-radius-gate`, `parity-benchmark-gate` `VisualParitySpec` & `ParityWitness` same-engine tolerance + `>= 4x4` cluster rejection, `rubfake-sieve`, `ThreeWayFaultRoute`, `VerificationProof` v2 `ProofEquivalenceWitness` + `canReuseProof` Case A/B + `reachability`), `local-ci` exit codes `0, 2, 3, 4, 5, 6, 7, 64` + `Doctor` port-ownership & container log panic/5xx forensics, and `FlightRecorder` (`DEFAULT_CAPTURE_MODE = "full"` secret-masked `0600` `.zst` + pre-rollback diff capture, `allowUnmaskedSecrets: true`-gated `"full-raw"` downgrading to `"full"` when omitted/`false`, and explicit `"metadata-only"` zero-blob bypass via `resolveEffectiveCaptureMode` & `/super-dev logs mode <full|full-raw|metadata-only>` / `setFlightRecorderCaptureMode`, `SpanRecord` OTel `gen_ai.*` hierarchy, `node:sqlite` WAL/FTS5 `index.sqlite` `[NEW]`, routine `14d`/`180d` `.flight.zst` `[NEW]` archival with `365d` `pinnedBlobRetentionDays` cap vs 5-scope `FlightRecorderPurgeRequestSchema` `purgeFlightRecorderData` under `~/.super-dev/.flight-recorder.lock` `[NEW]` + `InvalidPurgeSelectorError` / `PinnedBlobProtectedError` + FTS5 `'rebuild'` + `PRAGMA secure_delete = ON; PRAGMA wal_checkpoint(TRUNCATE); VACUUM; PRAGMA wal_checkpoint(TRUNCATE);` `walBytesAfterPurge === 0` proof, `<repoSlug>`-partitioned `learned.json` `[NEW]`, and local-default `~/.super-dev/projects/<repoSlug>/eval-fixtures/<fixtureId>.json` `[NEW]` / AST-scrubbed `scrubFixtureToSyntheticSkeleton` + `RefusedUnscrubbedRepoExport` `harvestFailedRunToEvalFixture`).
+2. **Hermetic Git & Worktree Integration Suites:** Exercise real temporary `git init` + `git worktree add` repositories (under `GIT_CONFIG_GLOBAL=/dev/null`) verifying `.git/info/exclude` `.run-lock`/`.env*` protection, `source-read-only` and `spec-and-signatures-only` boundary enforcement and symlink blocking, `GitCheckpointLedger` 4-state archival (`committed`, `staged`, `unstaged`, `untracked` `.tar.zst` + combined `.patch`, `fsyncSync` + CAS `putCasBlob`) + `git reset --hard` on upward replan, `MergeRefinery` `git merge-tree --write-tree` + `canReuseProof` (`ProofEquivalenceWitness` Case B) Batch-then-Bisect landing and `faultScope: "lane-local"` replan isolation, `LocalCiReadyProof` survival across `S6` / Stage 12 docs commits via `canReuseProof` (Case A) and invalidation on `BUILD_AND_RUNTIME_INVALIDATION_PATHS`, and parallel wave sub-worktree barrier merges.
+3. **Prompt, Agent Manifest, Harness Invariant & Validator Drift Guards:** Source-grep, AST/scanner (`src/lint/harness-invariants.ts` `[NEW]` across all 7 `HarnessInvariantRuleId` rules including `"no-legacy-sinclair-typebox-import"` enforcing `"typebox"` / `"typebox/value"` imports), and TypeBox reflection tripwires verifying 0 dead `agents/*.md` files, 100% alignment between `REASONING_AGENTS`/`MECHANICAL_AGENTS`/`AGENT_KNOWLEDGE_NEEDS` and real stage/agent IDs, `"Mask, Don't Remove"` unmutated sorted tool schemas (`CANONICAL_SORTED_TOOL_NAMES`) + zero mid-prompt timestamps, `<untrusted-context>` fencing on all external inputs, mutation-fail proof on `Wave 0` synthesized lints (`src/implementation/lint-synthesizer.ts` `[NEW]`) and `v0.2.9` harness bug snippets, and 0 prompt-vs-schema key mismatches.
+4. **Blinded Postmortem Regression, Trace-to-Eval Harvester & `/no-prose` Ablation Evals (`src/evals/` `[NEW]`, `src/flight-recorder/inspect-and-harvest.ts` `[NEW]`):** Replay all 7 production failure classes from `~/.super-dev/` (`c19da162` input hijack, `3e8db210` committed-spec overwrite + SSE drop, root-Go `runRedCheck` livelock, Go greenfield struct RED, period-2 oscillation, Stage 10 budget-exhausted `buildGate`, and `local-ci` `RUNTIME_INFRA_UNAVAILABLE` / silent log-panic detection) plus harvested CAS/SQLite postmortem fixtures (`harvestFailedRunToEvalFixture` writing to repo-external `~/.super-dev/projects/<repoSlug>/eval-fixtures/<fixtureId>.json` `[NEW]` by default, or exporting synthetic AST-scrubbed skeletons via `scrubFixtureToSyntheticSkeleton` + `confirmSourceTreeExport: true` into `src/evals/fixtures/postmortems.json` `[NEW]` while rejecting unscrubbed repo tokens with `RefusedUnscrubbedRepoExport`), `/correct` 2-hit `RuleEnforcementTable` promotion (`src/lint/rule-promoter.ts` `[NEW]`), and `/no-prose` 3-arm blinded ablation (`src/evals/ablation.ts` `[NEW]`), asserting deterministic recovery or fail-closed rejection.
 
 ### 8.2 Complete Bidirectional Traceability Matrix (`AC-01`..`AC-46` ↔ `SCENARIO-001`..`SCENARIO-041` ↔ `Wave 0`..`Wave 4`)
 
@@ -2206,7 +2774,7 @@ Every wave of Spec 34 enforces strict TDD RED-first verification across four det
 | `REQ-34-014` · `AC-14` | `SCENARIO-014` (`BDD-34-014`) | `GAP-2` | §3.2 `src/render/schemas.ts`, `src/stages/artifact-convergence.ts` | `Wave 2B` |
 | `REQ-34-015` · `AC-15` | `SCENARIO-015` (`BDD-34-015`) | `GAP-5` | §4.1 `src/implementation/wave-scheduler.ts` `[NEW]`, `src/stages/implementation.ts` | `Wave 3` |
 | `REQ-34-016` · `AC-16` | `SCENARIO-016` (`BDD-34-016`) | `D-41a`, `GAP-6`, `ARCH-GAP-4`, `HACK-01` | §4.2 `src/implementation/brief-sharder.ts` `[NEW]`, `src/fence.ts`, `src/prompts/` `[NEW]` | `Wave 3` |
-| `REQ-34-017` · `AC-17` | `SCENARIO-017` (`BDD-34-017`) | `D-38`, `HACK-04` | §4.3 `src/implementation/red-lock.ts` `[NEW]`, `src/stages/implementation.ts` | `Wave 3` |
+| `REQ-34-017` · `AC-17` | `SCENARIO-017` (`BDD-34-017`) | `D-38`, `HACK-04` | §4.3, §4.8 `src/implementation/red-lock.ts` `[NEW]`, `src/implementation/phase-integrity-lock.ts` `[NEW]`, `src/stages/implementation.ts` | `Wave 3` |
 | `REQ-34-018` · `AC-18` | `SCENARIO-018` (`BDD-34-018`) | `D-31`, `D-34`..`D-37`, `HACK-03` | §4.4 `src/build-runner/gates.ts`, `src/setup.ts` | `Wave 3` |
 | `REQ-34-019` · `AC-19` | `SCENARIO-019` (`BDD-34-019`) | `PROMPT-01`..`11`, 3 dead agents + `orchestrator.md` | §4.5 `agents/*.md`, `agents/red-test-reviewer.md` `[NEW]`, `src/prompts/` `[NEW]` | `Wave 3` |
 | `REQ-34-020` · `AC-20` | `SCENARIO-020` (`BDD-34-020`) | `D-04b`, `D-44` | §5.1 `src/verification/proof.ts` `[NEW]`, `src/nodes.ts`, `src/stages/verify.ts` | `Wave 4A` |
